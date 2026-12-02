@@ -144,21 +144,11 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         margin: const EdgeInsets.symmetric(horizontal: 3),
+                        width: isCurrent ? 16 : 6,
+                        height: 6,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: isCurrent
-                                ? Colors.white.withOpacity(0.55)
-                                : Colors.white.withOpacity(0.20),
-                            width: 1.5,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(isCurrent ? 0.45 : 0.25),
-                              blurRadius: isCurrent ? 14 : 8,
-                              offset: const Offset(0, 6),
-                            ),
-                          ],
+                          color: isCurrent ? Colors.white : Colors.white.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(3),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(18),
