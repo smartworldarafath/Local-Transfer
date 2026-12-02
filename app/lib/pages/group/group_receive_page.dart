@@ -418,6 +418,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
 
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 10),
+                  child: Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    margin: EdgeInsets.zero,
+                    elevation: 1,
+                    child: cardContent,
+                  ),
+                );
+              }),
+
+              const SizedBox(height: 20),
                       ),
                     ),
                   ],
