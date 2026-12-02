@@ -265,21 +265,19 @@ class GroupSendProgressPage extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
+                        const SizedBox(height: 18),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: overallProgress,
+                            minHeight: 8,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         Text(
                           '$completedCount / ${targets.length} completed',
                           style: TextStyle(fontSize: 13, color: subtextColor),
                         ),
-                        if (declinedCount > 0)
-                          Text(
-                            '$declinedCount declined/failed',
-                            style: const TextStyle(fontSize: 13, color: Colors.orange),
-                          ),
                       ],
                     ),
                   ],
