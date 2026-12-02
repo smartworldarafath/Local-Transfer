@@ -132,13 +132,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
     final hasFiles = selectedFiles.isNotEmpty;
     final canSend = hasRecipients && hasFiles;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Group Send'),
-        centerTitle: true,
-        leading: CustomIconButton(
-          onPressed: () => context.pop(),
-          child: const Icon(Icons.arrow_back),
+    return AiUiContainer(
+      child: Scaffold(
+        backgroundColor: isAiUi ? Colors.transparent : theme.scaffoldBackgroundColor,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          title: Text(
+            'Group Send',
+            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          leading: isAiUi
+              ? Padding(
+                  padding: const EdgeInsets.all(8.0),
         ),
       ),
       body: ResponsiveListView(
