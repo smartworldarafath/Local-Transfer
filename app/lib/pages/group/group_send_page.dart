@@ -287,19 +287,22 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                               color: const Color(0xFF166FFF).withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(16),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Active Wi-Fi Group',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.green.shade400,
+                            child: Text(
+                              '${activeGroup.members.length} / $maxGroupCapacity devices ready',
+                              style: const TextStyle(
+                                color: Color(0xFF166FFF),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
+                    ),
+                  )
+                else
+                  Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
