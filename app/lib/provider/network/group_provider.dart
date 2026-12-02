@@ -122,6 +122,21 @@ Device deviceFromGroupJson(Map<String, dynamic> map, {String? fallbackIp}) {
           https: https,
         ),
     ],
+  );
+}
+
+/// Shared UDP socket binder supporting Darwin/iOS `reusePort` and graceful
+/// fallback if port `groupUdpPort` is held by another local instance.
+Future<RawDatagramSocket> _bindGroupSocket({required String multicastGroup}) async {
+  final useReusePort = !Platform.isWindows;
+  RawDatagramSocket socket;
+  try {
+    socket = await RawDatagramSocket.bind(
+      InternetAddress.anyIPv4,
+      groupUdpPort,
+      reuseAddress: true,
+      reusePort: useReusePort,
+    );
 
 // -------------------------------------------------------------
 // Group Receive State & Service
