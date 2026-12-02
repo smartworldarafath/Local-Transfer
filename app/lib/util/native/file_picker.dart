@@ -68,3 +68,13 @@ enum FilePickerOption {
     if (checkPlatform([TargetPlatform.iOS])) {
       // On iOS, picking from media is most common.
       // The file app is very limited.
+      return [
+        FilePickerOption.media,
+        FilePickerOption.text,
+        FilePickerOption.clipboard,
+        FilePickerOption.file,
+        FilePickerOption.folder,
+      ];
+    } else if (checkPlatform([TargetPlatform.android])) {
+      // On android, the file app is most powerful.
+      // It actually also allows to pick media files.
