@@ -103,3 +103,18 @@ class PickFileAction extends AsyncGlobalAction {
   final BuildContext context;
   final bool popUntilRoot;
 
+  PickFileAction({
+    required this.option,
+    required this.context,
+    this.popUntilRoot = true,
+  });
+
+  @override
+  Future<void> reduce() async {
+    switch (option) {
+      case FilePickerOption.file:
+        await _pickFiles(context, ref, popUntilRoot: popUntilRoot);
+        break;
+      case FilePickerOption.folder:
+        // ignore: use_build_context_synchronously
+        await _pickFolder(context, ref, popUntilRoot: popUntilRoot);
