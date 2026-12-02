@@ -233,3 +233,13 @@ Future<void> _pickFolder(BuildContext context, Ref ref, {bool popUntilRoot = tru
     } else {
       final directoryPath = await pickDirectoryPath();
       if (directoryPath != null) {
+        await ref.redux(selectedSendingFilesProvider).dispatchAsync(AddDirectoryAction(directoryPath));
+      }
+    }
+  } catch (e) {
+    if (e is PlatformException && e.code == 'CANCELED') {
+      // User canceled the file picker
+      _logger.info('User canceled file picker');
+      return;
+    }
+
