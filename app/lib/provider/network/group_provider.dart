@@ -471,7 +471,7 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     _socket = null;
     _lastSeen.clear();
 
-    state = state.copyWith(isActive: false, members: {});
+    state = state.copyWith(isActive: false, members: {}, clearError: true);
   }
 }
 
@@ -528,6 +528,7 @@ class GroupSendState {
   GroupSendState copyWith({
     Map<String, DiscoveredGroup>? groups,
     String? selectedGroupId,
+    bool clearSelectedGroupId = false,
     bool? isScanning,
     String? error,
   }) => GroupSendState(
