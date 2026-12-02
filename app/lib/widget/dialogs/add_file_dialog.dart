@@ -43,3 +43,13 @@ class AddFileDialog extends StatelessWidget {
             TextButton(
               onPressed: () {
                 context.pop();
+              },
+              child: Text(t.general.close),
+            ),
+          ],
+        ),
+      );
+    } else {
+      await context.pushBottomSheet(
+        () => CustomBottomSheet(
+          title: t.dialogs.addFile.title,
