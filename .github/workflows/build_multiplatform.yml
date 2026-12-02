@@ -209,7 +209,7 @@ jobs:
   # 4. macOS DMG & Zip (unsigned standalone)
   build_macos:
     if: "${{ github.event.inputs.platforms == 'all' || github.event.inputs.platforms == 'apple' || github.event.inputs.platforms == 'macos' || github.event.inputs.platforms == '' }}"
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -277,7 +277,7 @@ jobs:
   # 5. iOS & iPadOS IPA (Sideload payload)
   build_ios:
     if: "${{ github.event.inputs.platforms == 'all' || github.event.inputs.platforms == 'apple' || github.event.inputs.platforms == 'ios' || github.event.inputs.platforms == '' }}"
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
