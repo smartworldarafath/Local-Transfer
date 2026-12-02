@@ -567,20 +567,17 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     ),
                   ],
                 ),
-              );
 
-              if (isAiUi) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: LiquidGlassMaterial(
-                    borderRadius: BorderRadius.circular(18),
-                    blurSigma: 14,
-                    tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.60) : Colors.white.withOpacity(0.65),
-                    border: Border.all(
-                      color: isDark ? Colors.white.withOpacity(0.10) : Colors.white.withOpacity(0.60),
-                      width: 1.0,
-                    ),
-                    child: cardContent,
+              const SizedBox(height: 36),
+
+              // Send to Group Primary Action Button
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: canSend ? const Color(0xFF166FFF) : (isDark ? Colors.white12 : Colors.black12),
+                    foregroundColor: Colors.white,
                   ),
                 );
               }
