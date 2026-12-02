@@ -112,6 +112,16 @@ Device deviceFromGroupJson(Map<String, dynamic> map, {String? fallbackIp}) {
     alias: map['alias'] as String? ?? 'Device',
     deviceModel: map['deviceModel'] as String?,
     deviceType: DeviceType.values.firstWhereOrNull((t) => t.name == map['deviceType']) ?? DeviceType.desktop,
+    download: map['download'] as bool? ?? false,
+    version: map['version'] as String? ?? '2.2',
+    channels: [
+      if (resolvedIp != null)
+        HttpChannel(
+          host: resolvedIp,
+          port: port,
+          https: https,
+        ),
+    ],
 
 // -------------------------------------------------------------
 // Group Receive State & Service
