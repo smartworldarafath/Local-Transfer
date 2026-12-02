@@ -163,6 +163,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                       ),
                     ],
                   ),
+                ),
+              ],
+
+              // Group Name & Capacity Card
+              if (isAiUi)
+                LiquidGlassMaterial(
+                  borderRadius: BorderRadius.circular(24),
+                  blurSigma: 16,
+                  tintColor: isDark ? const Color(0xFF1E2430).withValues(alpha: 0.65) : Colors.white.withValues(alpha: 0.70),
+                  border: Border.all(
                       children: [
                         Container(
                           width: 8,
