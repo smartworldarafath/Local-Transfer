@@ -399,7 +399,7 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
           state = state.copyWith(members: newMembers);
         }
       }
-    } catch (e) {
+    } catch (_) {
       // Ignore malformed packets
     }
   }
@@ -417,13 +417,12 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
       'timestamp': DateTime.now().millisecondsSinceEpoch,
     };
 
-    _sendPacket(packet);
+    _sendGroupPacket(socket: _socket, ref: ref, data: packet);
   }
 
   void _broadcastQuery() {
     if (_socket == null || !state.isActive) return;
-    final packet = {'type': 'group_query'};
-    _sendPacket(packet);
+    _sendGroupPacket(socket: _socket, ref: ref, data: {'type': 'group_query'});
   }
 
   void _cleanupStaleMembers() {
