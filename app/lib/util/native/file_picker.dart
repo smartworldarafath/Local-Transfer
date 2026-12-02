@@ -53,3 +53,18 @@ enum FilePickerOption {
       case FilePickerOption.folder:
         return t.sendTab.picker.folder;
       case FilePickerOption.media:
+        return t.sendTab.picker.media;
+      case FilePickerOption.text:
+        return t.sendTab.picker.text;
+      case FilePickerOption.app:
+        return t.sendTab.picker.app;
+      case FilePickerOption.clipboard:
+        return t.sendTab.picker.clipboard;
+    }
+  }
+
+  /// Returns the options for the current platform.
+  static List<FilePickerOption> getOptionsForPlatform() {
+    if (checkPlatform([TargetPlatform.iOS])) {
+      // On iOS, picking from media is most common.
+      // The file app is very limited.
