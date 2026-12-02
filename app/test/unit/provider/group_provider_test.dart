@@ -3,3 +3,18 @@ import 'package:localsend_app/provider/network/group_provider.dart';
 import 'package:localsend_isolates/model/device.dart';
 
 void main() {
+  group('group_provider', () {
+    test('generateGroupName returns non-empty name with #number suffix', () {
+      final name = generateGroupName();
+      expect(name, isNotEmpty);
+      expect(name.contains('#'), isTrue);
+    });
+
+    test('maxGroupCapacity is 10', () {
+      expect(maxGroupCapacity, 10);
+    });
+
+    test('deviceFromGroupJson uses fallbackIp when payload ip is missing or dash', () {
+      final fromMissing = deviceFromGroupJson({
+        'port': 53317,
+        'https': true,
