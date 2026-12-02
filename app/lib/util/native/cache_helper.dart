@@ -18,3 +18,18 @@ final _logger = Logger('ClearCacheAction');
 
 /// Clears the cache.
 /// It runs on a separate isolate to avoid blocking the UI.
+class ClearCacheAction extends AsyncGlobalAction {
+  @override
+  Future<void> reduce() async {
+    // The token statement must be outside the lambda because it must be executed on the root isolate.
+    final token = ServicesBinding.rootIsolateToken!;
+    await Isolate.run(() => _clear(token));
+  }
+}
+
+Future<void> _clear(RootIsolateToken token) async {
+  initLogger(Level.ALL);
+  BackgroundIsolateBinaryMessenger.ensureInitialized(token);
+
+  final futures = (
+    FilePicker.clearTemporaryFiles(),
