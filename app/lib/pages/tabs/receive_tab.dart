@@ -283,3 +283,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                         await context.push(() => const WebSharePage());
                                       },
                                       child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              Icons.language,
+                                              color: isDark ? Colors.white : Colors.black87,
+                                              size: 22,
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Text(
+                                              t.receiveTab.link,
+                                              style: TextStyle(
+                                                color: isDark ? Colors.white : Colors.black87,
+                                                fontWeight: FontWeight.w600,
