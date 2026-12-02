@@ -375,6 +375,21 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                         ),
                       ),
                       Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Colors.green.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.check_circle_rounded, color: Colors.green, size: 14),
+                            SizedBox(width: 5),
+                            Text(
+                              'Ready',
+                              style: TextStyle(
+                                color: Colors.green,
+                                fontWeight: FontWeight.w600,
                     ),
                     const SizedBox(height: 8),
                     Container(
