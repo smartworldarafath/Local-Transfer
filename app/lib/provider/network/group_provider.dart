@@ -371,6 +371,7 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
 
         final myDevice = ref.read(deviceFullInfoProvider);
         final myKey = myDevice.fingerprint.isNotEmpty ? myDevice.fingerprint : (myDevice.ip ?? 'local');
+        if (key == myKey) return;
 
         // If we don't have other members yet and an active group is broadcasting, adopt it
         if (state.members.length <= 1 && incomingGroupId != state.groupId) {
@@ -382,17 +383,10 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
 
         // If part of our group
         if (incomingGroupId == state.groupId) {
-          if (key != myKey) {
-            _lastSeen[key] = DateTime.now();
-            if (!state.members.containsKey(key)) {
-              if (state.members.length < maxGroupCapacity) {
-                final newMembers = Map<String, Device>.from(state.members)..[key] = device;
-                state = state.copyWith(members: newMembers);
-              }
-            } else {
-              final newMembers = Map<String, Device>.from(state.members)..[key] = device;
-              state = state.copyWith(members: newMembers);
-            }
+          _lastSeen[key] = DateTime.now();
+          if (state.members.containsKey(key) || state.members.length < maxGroupCapacity) {
+            final newMembers = Map<String, Device>.from(state.members)..[key] = device;
+            state = state.copyWith(members: newMembers);
           }
         }
       } else if (type == 'group_query') {
