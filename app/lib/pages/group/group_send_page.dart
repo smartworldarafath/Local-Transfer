@@ -537,13 +537,19 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                       decoration: BoxDecoration(
                         color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.04),
                         borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
                         children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: Colors.green,
-                              shape: BoxShape.circle,
+                          const Icon(Icons.folder_zip_rounded, color: Color(0xFF166FFF), size: 30),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${selectedFiles.length} files selected',
+                                  style: TextStyle(fontWeight: FontWeight.bold, color: textColor),
+                                ),
                             ),
                           ),
                           const SizedBox(width: 8),
