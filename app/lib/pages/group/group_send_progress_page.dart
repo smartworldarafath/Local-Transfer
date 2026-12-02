@@ -341,13 +341,13 @@ class GroupSendProgressPage extends StatelessWidget {
                         }
                       }
                       context.pop();
+                    },
+                    icon: Icon(isAllDone ? Icons.check_circle_outline : Icons.close),
+                    label: Text(
+                      isAllDone ? 'Done' : 'Cancel All Transfers',
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      '$completedCount / ${targets.length} completed',
-                      style: TextStyle(fontSize: 13, color: subtextColor),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
