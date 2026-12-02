@@ -168,3 +168,13 @@ Future<void> _pickFiles(BuildContext context, Ref ref, {bool popUntilRoot = true
                 converter: CrossFileConverters.convertFileInfo,
               ),
             );
+      }
+    } else {
+      final result = await openFiles();
+      await ref
+          .redux(selectedSendingFilesProvider)
+          .dispatchAsync(
+            AddFilesAction(
+              files: result,
+              converter: CrossFileConverters.convertXFile,
+            ),
