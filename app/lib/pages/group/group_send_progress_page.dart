@@ -23,6 +23,7 @@ class GroupSendProgressPage extends StatelessWidget {
   final List<CrossFile> files;
 
   const GroupSendProgressPage({
+    super.key,
     required this.groupName,
     required this.targets,
     required this.files,
@@ -35,6 +36,7 @@ class GroupSendProgressPage extends StatelessWidget {
     final isAiUi = context.ref.watch(uiThemeProvider) == UiTheme.aiUi;
     final sendSessions = context.watch(sendProvider);
     final transferNotifier = context.watch(fileTransferProvider);
+    final useCupertinoBack = checkPlatform([TargetPlatform.iOS, TargetPlatform.macOS]);
 
     final totalSize = files.fold(0, (prev, curr) => prev + curr.size);
     final totalSizeStr = totalSize.asReadableFileSize;
@@ -45,7 +47,7 @@ class GroupSendProgressPage extends StatelessWidget {
     var totalProgress = 0.0;
 
     for (final target in targets) {
-      final session = sendSessions.values.firstWhereOrNull(
+      final session = sendSessions.values.lastWhereOrNull(
         (s) => s.target.ip == target.ip || (s.target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
       );
 
