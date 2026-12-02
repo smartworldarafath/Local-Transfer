@@ -103,3 +103,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // AirDrop Beacon Radar Pulse
+                                InitialFadeTransition(
+                                  duration: const Duration(milliseconds: 300),
+                                  delay: const Duration(milliseconds: 150),
+                                  child: AnimatedBuilder(
+                                    animation: _pulseAnimation,
+                                    builder: (context, child) {
+                                      return Transform.scale(
+                                        scale: (serverState != null && animations) ? _pulseAnimation.value : 1.0,
+                                        child: child,
+                                      );
+                                    },
+                                    child: AirDropBeacon(
+                                      size: beaconSize,
