@@ -315,6 +315,21 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
           }
         }
       },
+      onError: (Object error) {
+        _logger.warning('Group receive socket error: $error');
+      },
+    );
+  }
+
+  /// Rebinds the UDP socket when returning from iOS background/lock screen.
+  Future<void> rebindIfActive() async {
+    if (!state.isActive) return;
+    try {
+      await _openSocket();
+      state = state.copyWith(clearError: true);
+      await triggerDiscoveryRefresh();
+    } catch (e) {
+      _logger.warning('Failed to rebind group receive socket: $e');
   }
 
   void _handleDatagram(Datagram dg) {
