@@ -326,13 +326,21 @@ class GroupSendProgressPage extends StatelessWidget {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
                       elevation: 0,
                     ),
-                    const SizedBox(height: 18),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: LinearProgressIndicator(
-                        value: overallProgress,
-                        minHeight: 8,
-                      ),
+                    onPressed: () {
+                      final notifier = context.ref.notifier(sendProvider);
+                      for (final target in targets) {
+                        final session = sendSessions.values.lastWhereOrNull(
+                          (s) => s.target.ip == target.ip || (s.target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
+                        );
+                        if (session != null) {
+                          if (!isAllDone && session.status == SessionStatus.waiting) {
+                            notifier.cancelSession(session.sessionId);
+                          } else {
+                            notifier.closeSession(session.sessionId);
+                          }
+                        }
+                      }
+                      context.pop();
                     ),
                     const SizedBox(height: 12),
                     Text(
