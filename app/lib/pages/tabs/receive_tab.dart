@@ -548,3 +548,14 @@ class _InfoBox extends StatelessWidget {
                         const SizedBox(width: 10),
                         SelectableText(serverState?.port.toString() ?? '-'),
                       ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
