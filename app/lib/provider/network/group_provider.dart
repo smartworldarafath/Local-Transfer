@@ -698,33 +698,7 @@ class GroupSendService extends Notifier<GroupSendState> {
 
   void _broadcastQuery() {
     if (_socket == null || !state.isScanning) return;
-    try {
-      final bytes = utf8.encode(jsonEncode({'type': 'group_query'}));
-      final localIps = ref.read(localIpProvider).localIps;
-      final nearbyDevices = ref.read(nearbyDevicesProvider).allDevices.values;
-
-      try {
-        _socket?.send(bytes, InternetAddress('255.255.255.255'), groupUdpPort);
-      } catch (_) {}
-
-      for (final ip in localIps) {
-        final parts = ip.split('.');
-        if (parts.length == 4) {
-          try {
-            final subnetBroadcast = '${parts[0]}.${parts[1]}.${parts[2]}.255';
-            _socket?.send(bytes, InternetAddress(subnetBroadcast), groupUdpPort);
-          } catch (_) {}
-        }
-      }
-
-      for (final dev in nearbyDevices) {
-        if (dev.ip != null) {
-          try {
-            _socket?.send(bytes, InternetAddress(dev.ip!), groupUdpPort);
-          } catch (_) {}
-        }
-      }
-    } catch (_) {}
+    _sendGroupPacket(socket: _socket, ref: ref, data: {'type': 'group_query'});
   }
 
   void _cleanupStaleGroups() {
@@ -742,7 +716,11 @@ class GroupSendService extends Notifier<GroupSendState> {
 
     if (changed) {
       final newSelectedId = updatedGroups.containsKey(state.selectedGroupId) ? state.selectedGroupId : updatedGroups.keys.firstOrNull;
-      state = state.copyWith(groups: updatedGroups, selectedGroupId: newSelectedId);
+      state = state.copyWith(
+        groups: updatedGroups,
+        selectedGroupId: newSelectedId,
+        clearSelectedGroupId: newSelectedId == null,
+      );
     }
   }
 
@@ -757,6 +735,8 @@ class GroupSendService extends Notifier<GroupSendState> {
 
     _queryTimer?.cancel();
     _cleanupTimer?.cancel();
+    unawaited(_socketSub?.cancel());
+    _socketSub = null;
     _socket?.close();
     _socket = null;
 
