@@ -275,17 +275,10 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
       return;
     }
 
-    _socket?.broadcastEnabled = true;
-
-    state = state.copyWith(isActive: true, error: null);
+    state = state.copyWith(isActive: true, clearError: true);
 
     // Add local device as first member
-    final myDevice = ref.read(deviceFullInfoProvider);
-    final myKey = myDevice.fingerprint.isNotEmpty ? myDevice.fingerprint : (myDevice.ip ?? 'local');
-    state = state.copyWith(
-      members: {myKey: myDevice},
-    );
-    _lastSeen[myKey] = DateTime.now();
+    _refreshSelfMember();
 
     // Listen to incoming group packets
     _socket?.listen((event) {
