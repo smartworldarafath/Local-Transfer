@@ -18,3 +18,13 @@ import 'package:localsend_isolates/util/sleep.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
 
+class ReceiveTab extends StatefulWidget {
+  const ReceiveTab();
+
+  @override
+  State<ReceiveTab> createState() => _ReceiveTabState();
+}
+
+class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateMixin {
+  /// Whether the advanced network info is shown
+  bool _showAdvanced = false;
