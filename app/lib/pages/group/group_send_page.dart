@@ -550,157 +550,17 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                                   '${selectedFiles.length} files selected',
                                   style: TextStyle(fontWeight: FontWeight.bold, color: textColor),
                                 ),
+                                Text(
+                                  selectedFiles.fold(0, (prev, curr) => prev + curr.size).asReadableFileSize,
+                                  style: TextStyle(fontSize: 13, color: subtextColor),
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Active Wi-Fi Group',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.green.shade700,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        activeGroup.groupName,
-                        style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Text(
-                          '${activeGroup.members.length} / $maxGroupCapacity devices ready',
-                          style: TextStyle(
-                            color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-          else
-            // Searching for group state
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 24),
-              child: Column(
-                children: [
-                  AnimatedBuilder(
-                    animation: _pulseAnimation,
-                    builder: (context, child) {
-                      return Transform.scale(
-                        scale: animations ? _pulseAnimation.value : 1.0,
-                        child: child,
-                      );
-                    },
-                    child: const AirDropBeacon(
-                      size: 110,
-                      color: Color(0xFF166FFF),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Searching for Group Receive devices...',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: textColor,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Ask friends to enter "Group Receive" on the same Wi-Fi',
-                    style: TextStyle(fontSize: 13, color: subtextColor),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-
-          const SizedBox(height: 24),
-
-          // Recipients Section
-          if (activeGroup != null && activeGroup.members.isNotEmpty) ...[
-            Text(
-              'Recipients (${activeGroup.members.length})',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: textColor,
-              ),
-            ),
-            const SizedBox(height: 12),
-            ...activeGroup.members.values.map((dev) {
-              final cardContent = Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(dev.deviceType.icon, color: textColor, size: 24),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            dev.alias,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: textColor,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            dev.deviceModel ?? dev.ip ?? 'Wi-Fi Peer',
-                            style: TextStyle(fontSize: 13, color: subtextColor),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.green.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.check_circle_rounded, color: Colors.green, size: 14),
-                          SizedBox(width: 5),
-                          Text(
-                            'Ready',
-                            style: TextStyle(
-                              color: Colors.green,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12,
-                            ),
+                          TextButton.icon(
+                            onPressed: _pickFiles,
+                            icon: const Icon(Icons.add, size: 18),
+                            label: const Text('Add'),
                           ),
                         ],
                       ),
