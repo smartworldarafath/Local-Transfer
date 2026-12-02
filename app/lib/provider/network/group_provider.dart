@@ -578,9 +578,20 @@ class GroupSendService extends Notifier<GroupSendState> {
     });
 
     // Cleanup stale groups every 3s
+    _cleanupTimer?.cancel();
     _cleanupTimer = Timer.periodic(const Duration(milliseconds: 3000), (_) {
       _cleanupStaleGroups();
     });
+  }
+
+  Future<void> _openSocket() async {
+    await _socketSub?.cancel();
+    _socket?.close();
+    _socket = null;
+
+    final multicastGroup = ref.read(settingsProvider).multicastGroup;
+    final socket = await _bindGroupSocket(multicastGroup: multicastGroup);
+    _socket = socket;
   }
 
   void _handleDatagram(Datagram dg) {
