@@ -99,6 +99,8 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
           target: target,
           files: files,
           background: true,
+        ),
+      );
     }
 
     if (mounted) {
@@ -121,6 +123,7 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
     final sendState = context.watch(groupSendProvider);
     final selectedFiles = context.watch(selectedSendingFilesProvider);
     final activeGroup = sendState.activeGroup;
+    final useCupertinoBack = checkPlatform([TargetPlatform.iOS, TargetPlatform.macOS]);
 
     final textColor = isDark ? Colors.white : Colors.black87;
     final subtextColor = isDark ? Colors.white70 : Colors.black54;
