@@ -527,6 +527,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                   label: const Text(
                     'Select Photos, Videos & Files',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  ),
+                )
+              else
+                Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.04),
+                        borderRadius: BorderRadius.circular(16),
                         children: [
                           Container(
                             width: 8,
