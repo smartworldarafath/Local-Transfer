@@ -157,6 +157,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                       size: 18,
                       color: textColor,
                     ),
+                  ),
+                )
+              : CustomIconButton(
+                  onPressed: () => context.pop(),
+                  child: Icon(useCupertinoBack ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back),
+                ),
+          actions: [
+            CustomIconButton(
+              onPressed: () {
+                unawaited(_groupSendService?.triggerDiscoveryRefresh());
+              },
+              child: Icon(Icons.refresh_rounded, color: textColor),
+            ),
+            const SizedBox(width: 6),
+          ],
         ),
       ),
       body: ResponsiveListView(
