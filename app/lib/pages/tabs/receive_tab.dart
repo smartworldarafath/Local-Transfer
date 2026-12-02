@@ -298,3 +298,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                               style: TextStyle(
                                                 color: isDark ? Colors.white : Colors.black87,
                                                 fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : Container(
