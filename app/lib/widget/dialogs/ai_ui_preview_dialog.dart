@@ -114,6 +114,21 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                                   color: Colors.black.withOpacity(isCurrent ? 0.45 : 0.25),
                                   blurRadius: isCurrent ? 14 : 8,
                                   offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(18),
+                              child: Image.asset(
+                                _previews[index],
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  color: Colors.white10,
+                                  alignment: Alignment.center,
+                                  child: const Icon(Icons.phone_android, color: Colors.white54, size: 40),
+                                ),
+                              ),
+                            ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
