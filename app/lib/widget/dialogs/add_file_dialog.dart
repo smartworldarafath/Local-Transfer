@@ -28,3 +28,18 @@ class AddFileDialog extends StatelessWidget {
         builder: (_) => AlertDialog(
           title: Text(t.dialogs.addFile.title),
           content: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 300),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.dialogs.addFile.content),
+                const SizedBox(height: 20),
+                AddFileDialog(options: options, popUntilRoot: popUntilRoot),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                context.pop();
