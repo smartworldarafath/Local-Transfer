@@ -78,3 +78,18 @@ enum FilePickerOption {
     } else if (checkPlatform([TargetPlatform.android])) {
       // On android, the file app is most powerful.
       // It actually also allows to pick media files.
+      return [
+        FilePickerOption.file,
+        FilePickerOption.media,
+        FilePickerOption.clipboard,
+        FilePickerOption.text,
+        FilePickerOption.folder,
+        FilePickerOption.app,
+      ];
+    } else {
+      // Desktop
+      return [
+        FilePickerOption.file,
+        FilePickerOption.folder,
+        FilePickerOption.text,
+        FilePickerOption.clipboard,
