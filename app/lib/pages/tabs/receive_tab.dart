@@ -68,3 +68,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
       });
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final alias = context.watch(settingsProvider.select((s) => s.alias));
+    final serverState = context.watch(serverProvider);
+    final localIps = context.watch(localIpProvider.select((s) => s.localIps));
+    final animations = context.watch(animationProvider);
+
