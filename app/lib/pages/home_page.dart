@@ -43,3 +43,13 @@ class HomePage extends StatefulWidget {
 
   /// It is important for the initializing step
   /// because the first init clears the cache
+  final bool appStart;
+
+  const HomePage({
+    required this.initialTab,
+    required this.appStart,
+    super.key,
+  });
+
+  @override
+  State<HomePage> createState() => _HomePageState();
