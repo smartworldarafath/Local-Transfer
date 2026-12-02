@@ -3,3 +3,18 @@ import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/util/native/file_picker.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/widget/big_button.dart';
+import 'package:localsend_app/widget/dialogs/custom_bottom_sheet.dart';
+import 'package:refena_flutter/addons.dart';
+import 'package:refena_flutter/refena_flutter.dart';
+import 'package:routerino/routerino.dart';
+
+class AddFileDialog extends StatelessWidget {
+  final List<FilePickerOption> options;
+  final bool popUntilRoot;
+
+  const AddFileDialog({
+    required this.options,
+    this.popUntilRoot = true,
+  });
+
+  static Future<void> open({
