@@ -365,6 +365,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                               ],
                             ),
                             const SizedBox(height: 2),
+                            Text(
+                              dev.deviceModel ?? dev.ip ?? 'Wi-Fi Peer',
+                              style: TextStyle(fontSize: 13, color: subtextColor),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
                     ),
                     const SizedBox(height: 8),
                     Container(
