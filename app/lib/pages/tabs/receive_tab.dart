@@ -398,3 +398,13 @@ class _CornerButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final isAiUi = context.ref.watch(uiThemeProvider) == UiTheme.aiUi;
+    final buttonBg = isDark ? const Color(0xFF1E2430) : const Color(0xFFE9EDF5);
+    final iconColor = isDark ? Colors.white : Colors.black87;
+
+    Widget buildButton({required Widget iconBtn, Key? key}) {
+      if (isAiUi) {
+        return LiquidGlassMaterial(
+          key: key,
+          borderRadius: BorderRadius.circular(22),
