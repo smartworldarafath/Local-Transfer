@@ -205,6 +205,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                         ),
                         const SizedBox(height: 8),
                         Text(
+                          groupState.groupName,
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            color: textColor,
+                            letterSpacing: -0.5,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
                         Container(
                           width: 8,
                           height: 8,
