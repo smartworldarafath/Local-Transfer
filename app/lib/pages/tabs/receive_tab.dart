@@ -93,3 +93,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final isCompact = constraints.maxHeight < 350;
+                        final beaconSize = isCompact ? 120.0 : 195.0;
+                        return Center(
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
