@@ -217,6 +217,12 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                               alignment: Alignment.center,
                               child: const Text(
                                 'Apply',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           ),
                         ),
