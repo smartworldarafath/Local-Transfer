@@ -319,6 +319,12 @@ class GroupSendProgressPage extends StatelessWidget {
                 child: SizedBox(
                   width: double.infinity,
                   height: 54,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: isAllDone ? Colors.green : const Color(0xFF166FFF),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
+                      elevation: 0,
                     ),
                     const SizedBox(height: 18),
                     ClipRRect(
