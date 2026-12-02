@@ -28,3 +28,18 @@ import 'package:pasteboard/pasteboard.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
+import 'package:uri_content/uri_content.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+
+final _logger = Logger('FilePickerHelper');
+final _uriContent = UriContent();
+
+enum FilePickerOption {
+  file(Icons.description),
+  folder(Icons.folder),
+  media(Icons.image),
+  text(Icons.subject),
+  app(Icons.apps),
+  clipboard(Icons.paste);
+
+  const FilePickerOption(this.icon);
