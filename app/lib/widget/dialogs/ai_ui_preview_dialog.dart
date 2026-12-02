@@ -165,8 +165,22 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                           child: InkWell(
                             onTap: () => Navigator.of(context).pop(),
                             borderRadius: BorderRadius.circular(25),
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(25),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.18),
+                                  width: 1,
+                                ),
+                              ),
                               alignment: Alignment.center,
-                              child: const Icon(Icons.phone_android, color: Colors.white54, size: 40),
+                              child: const Text(
+                                'Cancel',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
                             ),
                           ),
                         ),
