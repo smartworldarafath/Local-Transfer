@@ -178,3 +178,18 @@ Future<void> _pickFiles(BuildContext context, Ref ref, {bool popUntilRoot = true
               files: result,
               converter: CrossFileConverters.convertXFile,
             ),
+          );
+    }
+  } catch (e) {
+    if (e is PlatformException && e.code == 'CANCELED') {
+      // User canceled the file picker
+      _logger.info('User canceled file picker');
+      return;
+    }
+
+    // ignore: use_build_context_synchronously
+    if (context.mounted) {
+      await showDialog(context: context, builder: (_) => const NoPermissionDialog());
+    }
+    _logger.warning('Failed to pick files', e);
+  } finally {
