@@ -290,54 +290,20 @@ class GroupSendProgressPage extends StatelessWidget {
                 'Recipients (${targets.length})',
                 style: TextStyle(
                   fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
                 ),
               ),
-            )
-          else
-            Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-              elevation: 2,
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary.withOpacity(0.15),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(Icons.groups_rounded, color: theme.colorScheme.primary, size: 26),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                groupName,
-                                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${files.length} files • $totalSizeStr',
-                                style: TextStyle(fontSize: 14, color: subtextColor),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(
-                          isAllDone ? 'Finished' : '${(overallProgress * 100).toInt()}%',
-                          style: TextStyle(
-                            color: isAllDone ? Colors.green : theme.colorScheme.primary,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ],
+              const SizedBox(height: 12),
+
+              // List of recipient status cards
+              ...targets.map((target) {
+                final session = sendSessions.values.lastWhereOrNull(
+                  (s) => s.target.ip == target.ip || (s.target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
+                );
+
+                return _RecipientStatusCard(
+                  target: target,
                     ),
                     const SizedBox(height: 18),
                     ClipRRect(
