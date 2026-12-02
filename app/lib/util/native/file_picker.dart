@@ -118,3 +118,13 @@ class PickFileAction extends AsyncGlobalAction {
       case FilePickerOption.folder:
         // ignore: use_build_context_synchronously
         await _pickFolder(context, ref, popUntilRoot: popUntilRoot);
+        break;
+      case FilePickerOption.media:
+        // ignore: use_build_context_synchronously
+        await _pickMedia(context, ref);
+        break;
+      case FilePickerOption.text:
+        // ignore: use_build_context_synchronously
+        await _pickText(context, ref);
+        break;
+      case FilePickerOption.clipboard:
