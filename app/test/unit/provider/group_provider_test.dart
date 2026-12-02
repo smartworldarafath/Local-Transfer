@@ -43,3 +43,13 @@ void main() {
     test('deviceToGroupJson roundtrips cleanly', () {
       const device = Device(
         signalingId: null,
+        ip: '192.168.0.10',
+        version: '2.2',
+        port: 53317,
+        https: true,
+        fingerprint: 'FINGERPRINT123',
+        alias: 'iPad Pro',
+        deviceModel: 'iPad',
+        deviceType: DeviceType.mobile,
+        download: false,
+        channels: [HttpChannel(host: '192.168.0.10', port: 53317, https: true)],
