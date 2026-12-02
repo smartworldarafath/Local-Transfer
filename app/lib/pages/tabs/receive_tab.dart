@@ -28,3 +28,18 @@ class ReceiveTab extends StatefulWidget {
 class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateMixin {
   /// Whether the advanced network info is shown
   bool _showAdvanced = false;
+
+  /// Whether the history button is shown
+  bool _showHistoryButton = true;
+
+  late final AnimationController _pulseController;
+  late final Animation<double> _pulseAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    )..repeat(reverse: true);
+
