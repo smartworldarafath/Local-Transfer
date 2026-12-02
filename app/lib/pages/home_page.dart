@@ -83,3 +83,13 @@ class _HomePageState extends State<HomePage> with Refena {
         setState(() {
           _dragAndDropIndicator = false;
         });
+      },
+      onDragDone: (event) async {
+        // the drop may contain a mix of files and directories
+        final droppedDirectories = event.files.where((file) => Directory(file.path).existsSync()).toList();
+        final droppedFiles = event.files.where((file) => !Directory(file.path).existsSync()).toList();
+
+        for (final directory in droppedDirectories) {
+          await ref.redux(selectedSendingFilesProvider).dispatchAsync(AddDirectoryAction(directory.path));
+        }
+
