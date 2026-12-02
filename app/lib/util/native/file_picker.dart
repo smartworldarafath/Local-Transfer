@@ -243,3 +243,18 @@ Future<void> _pickFolder(BuildContext context, Ref ref, {bool popUntilRoot = tru
       return;
     }
 
+    _logger.warning('Failed to pick directory', e);
+    // ignore: use_build_context_synchronously
+    if (context.mounted) {
+      await showDialog(context: context, builder: (_) => const NoPermissionDialog());
+    }
+  } finally {
+    if (popUntilRoot) {
+      // ignore: use_build_context_synchronously
+      Routerino.context.popUntilRoot(); // remove loading dialog
+    } else if (Routerino.context.mounted) {
+      // ignore: use_build_context_synchronously
+      Routerino.context.pop();
+    }
+  }
+}
