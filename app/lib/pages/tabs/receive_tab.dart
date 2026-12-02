@@ -473,3 +473,18 @@ class _CornerButtons extends StatelessWidget {
     );
   }
 }
+
+class _InfoBox extends StatelessWidget {
+  final ServerState? serverState;
+  final List<String> localIps;
+  final bool showAdvanced;
+
+  const _InfoBox({
+    required this.serverState,
+    required this.localIps,
+    required this.showAdvanced,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
