@@ -137,6 +137,16 @@ Future<RawDatagramSocket> _bindGroupSocket({required String multicastGroup}) asy
       reuseAddress: true,
       reusePort: useReusePort,
     );
+  } catch (_) {
+    socket = await RawDatagramSocket.bind(
+      InternetAddress.anyIPv4,
+      0,
+      reuseAddress: true,
+    );
+  }
+
+  socket.broadcastEnabled = true;
+
 
 // -------------------------------------------------------------
 // Group Receive State & Service
