@@ -293,3 +293,18 @@ Future<void> _pickMedia(BuildContext context, Ref ref) async {
       await sleepAsync(500);
       if (context.mounted) {
         await updateSystemOverlayStyleWithBrightness(oldBrightness);
+      }
+    });
+
+    if (result != null) {
+      await ref
+          .redux(selectedSendingFilesProvider)
+          .dispatchAsync(
+            AddFilesAction(
+              files: result,
+              converter: CrossFileConverters.convertAssetEntity,
+            ),
+          );
+    }
+  } catch (e) {
+    _logger.warning('Failed to pick media', e);
