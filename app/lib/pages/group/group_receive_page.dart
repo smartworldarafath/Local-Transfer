@@ -180,6 +180,21 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: Colors.green,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Wi-Fi Group Active',
+                              style: TextStyle(
                         Container(
                           width: 8,
                           height: 8,
