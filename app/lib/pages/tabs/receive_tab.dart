@@ -258,3 +258,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                               ),
                                             ),
                                           ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                          const SizedBox(height: 12),
+
+                          // Receive via link Pill Button
+                          context.ref.watch(uiThemeProvider) == UiTheme.aiUi
+                              ? LiquidGlassMaterial(
