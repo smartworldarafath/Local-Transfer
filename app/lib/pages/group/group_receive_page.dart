@@ -120,6 +120,21 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
           child: ResponsiveListView(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             children: [
+              // Radar pulse animation
+              Center(
+                child: AnimatedBuilder(
+                  animation: _pulseAnimation,
+                  builder: (context, child) {
+                    return Transform.scale(
+                      scale: animations ? _pulseAnimation.value : 1.0,
+                      child: child,
+                    );
+                  },
+                  child: const AirDropBeacon(
+                    size: 140,
+                    color: Color(0xFF166FFF),
+                  ),
+                ),
               ),
             ),
           ),
