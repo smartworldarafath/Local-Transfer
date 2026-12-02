@@ -257,6 +257,13 @@ class GroupSendProgressPage extends StatelessWidget {
                             ),
                             Text(
                               isAllDone ? 'Finished' : '${(overallProgress * 100).toInt()}%',
+                              style: TextStyle(
+                                color: isAllDone ? Colors.green : theme.colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
