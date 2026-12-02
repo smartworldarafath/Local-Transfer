@@ -350,74 +350,10 @@ class GroupSendProgressPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-
-          const SizedBox(height: 24),
-
-          // Section Title: Recipients
-          Text(
-            'Recipients (${targets.length})',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
+              const SizedBox(height: 24),
+            ],
           ),
-          const SizedBox(height: 12),
-
-          // List of recipient status cards
-          ...targets.map((target) {
-            final session = sendSessions.values.firstWhereOrNull(
-              (s) => s.target.ip == target.ip || (s.target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
-            );
-
-            return _RecipientStatusCard(
-              target: target,
-              session: session,
-              isDark: isDark,
-              isAiUi: isAiUi,
-              textColor: textColor,
-              subtextColor: subtextColor,
-            );
-          }),
-
-          const SizedBox(height: 32),
-
-          // Done or Cancel All Button
-          Center(
-            child: SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: isAllDone ? Colors.green : const Color(0xFF166FFF),
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
-                  elevation: 0,
-                ),
-                onPressed: () {
-                  if (!isAllDone) {
-                    for (final target in targets) {
-                      final session = sendSessions.values.firstWhereOrNull(
-                        (s) => s.target.ip == target.ip || (s.target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
-                      );
-                      if (session != null) {
-                        context.ref.notifier(sendProvider).closeSession(session.sessionId);
-                      }
-                    }
-                  }
-                  context.pop();
-                },
-                icon: Icon(isAllDone ? Icons.check_circle_outline : Icons.close),
-                label: Text(
-                  isAllDone ? 'Done' : 'Cancel All Transfers',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-        ],
+        ),
       ),
     );
   }
@@ -458,9 +394,11 @@ class _RecipientStatusCard extends StatelessWidget {
       SessionStatus.waiting => ('Waiting for acceptance...', Colors.amber, Icons.hourglass_top_rounded),
       SessionStatus.sending => ('Sending ${(progress * 100).toInt()}%', const Color(0xFF166FFF), Icons.upload_rounded),
       SessionStatus.finished => ('Completed', Colors.green, Icons.check_circle_rounded),
-      SessionStatus.declined ||
-      SessionStatus.canceledByReceiver ||
-      SessionStatus.canceledBySender => ('Declined / Canceled', Colors.red, Icons.cancel_rounded),
+      SessionStatus.declined || SessionStatus.canceledByReceiver || SessionStatus.canceledBySender => (
+        'Declined / Canceled',
+        Colors.red,
+        Icons.cancel_rounded,
+      ),
       SessionStatus.finishedWithErrors || SessionStatus.tooManyAttempts || SessionStatus.recipientBusy => ('Failed', Colors.red, Icons.error_rounded),
     };
 
