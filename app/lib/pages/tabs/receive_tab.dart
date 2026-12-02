@@ -78,3 +78,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
     final localIps = context.watch(localIpProvider.select((s) => s.localIps));
     final animations = context.watch(animationProvider);
 
+    final textColor = isDark ? Colors.white : Colors.black87;
+    final subtextColor = isDark ? Colors.white70 : Colors.black54;
+
+    return Stack(
+      children: [
+        // Main Content (Centered Radar + Alias + Receive via link)
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: ResponsiveListView.defaultMaxWidth),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
