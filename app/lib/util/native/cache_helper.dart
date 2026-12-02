@@ -33,3 +33,18 @@ Future<void> _clear(RootIsolateToken token) async {
 
   final futures = (
     FilePicker.clearTemporaryFiles(),
+    PhotoManager.clearFileCache(),
+    checkPlatform([TargetPlatform.iOS, TargetPlatform.android])
+        ? getTemporaryDirectory().then((cacheDir) {
+            cacheDir.list().listen((event) {
+              if (event is File) {
+                event.delete().then((_) {}).catchError((error) {
+                  _logger.warning('Failed to delete file: $error');
+                });
+              }
+            });
+          })
+        : Future.value(),
+    checkPlatform([TargetPlatform.iOS])
+        ? PathProviderFoundation()
+              .getContainerPath(
