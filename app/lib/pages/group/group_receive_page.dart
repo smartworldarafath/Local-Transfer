@@ -136,26 +136,13 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                   ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-          // Group Name & Capacity Card
-          if (isAiUi)
-            LiquidGlassMaterial(
-              borderRadius: BorderRadius.circular(24),
-              blurSigma: 16,
-              tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.65) : Colors.white.withOpacity(0.70),
-              border: Border.all(
-                color: isDark ? Colors.white.withOpacity(0.12) : Colors.white.withOpacity(0.65),
-                width: 1.0,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+              if (groupState.error != null) ...[
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
                       children: [
                         Container(
                           width: 8,
