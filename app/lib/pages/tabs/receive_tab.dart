@@ -128,3 +128,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                 FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
+                                    serverState?.alias ?? alias,
+                                    style: TextStyle(
+                                      fontSize: isCompact ? 32 : 42,
+                                      fontWeight: FontWeight.w700,
+                                      color: textColor,
+                                      letterSpacing: -0.5,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+
+                                // Hash / ID
+                                InitialFadeTransition(
+                                  duration: const Duration(milliseconds: 300),
+                                  delay: const Duration(milliseconds: 350),
