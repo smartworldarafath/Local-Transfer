@@ -84,13 +84,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
 
     // Close any lingering sessions for these targets so fresh sessions map cleanly
     for (final target in targets) {
-      await context.ref
-          .notifier(sendProvider)
-          .startSession(
-            target: target,
-            files: files,
-            background: true,
-          );
+      final stale = existingSessions.values.firstWhereOrNull(
+        (s) => s.target.ip == target.ip || (target.fingerprint.isNotEmpty && s.target.fingerprint == target.fingerprint),
+      );
+      if (stale != null) {
+        sendNotifier.closeSession(stale.sessionId);
+      }
+    }
+
+    // Dispatch all sessions concurrently so every recipient receives the incoming request at the same time
+    for (final target in targets) {
+      unawaited(
+        sendNotifier.startSession(
+          target: target,
+          files: files,
+          background: true,
     }
 
     if (mounted) {
