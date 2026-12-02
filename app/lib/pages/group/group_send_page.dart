@@ -76,9 +76,13 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
   }
 
   Future<void> _startGroupTransfer(DiscoveredGroup group, List<CrossFile> files) async {
-    final targets = group.members.values.toList();
+    final targets = group.members.values.where((d) => d.ip != null && d.ip != '-').toList();
     if (targets.isEmpty || files.isEmpty) return;
 
+    final sendNotifier = ref.notifier(sendProvider);
+    final existingSessions = ref.read(sendProvider);
+
+    // Close any lingering sessions for these targets so fresh sessions map cleanly
     for (final target in targets) {
       await context.ref
           .notifier(sendProvider)
