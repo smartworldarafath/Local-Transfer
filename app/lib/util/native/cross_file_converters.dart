@@ -53,3 +53,18 @@ class CrossFileConverters {
       name: file.path.fileName,
       fileType: file.path.fileName.guessFileType(),
       size: await file.length(),
+      thumbnail: null,
+      asset: null,
+      path: file.path,
+      bytes: null,
+      lastModified: metadata?.modified,
+      lastAccessed: metadata?.accessed,
+    );
+  }
+
+  static Future<CrossFile> convertFileInfo(android_channel.FileInfo file) async {
+    return CrossFile(
+      name: file.name,
+      fileType: file.name.guessFileType(),
+      size: file.size,
+      thumbnail: null,
