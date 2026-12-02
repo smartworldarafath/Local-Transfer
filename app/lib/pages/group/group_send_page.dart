@@ -262,6 +262,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                               Text(
                                 'Active Wi-Fi Group',
                                 style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.green.shade400,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            activeGroup.groupName,
                           Container(
                             width: 8,
                             height: 8,
