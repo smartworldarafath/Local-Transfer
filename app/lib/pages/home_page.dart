@@ -173,3 +173,13 @@ class _HomePageState extends State<HomePage> with Refena {
                                   const Icon(Icons.file_download, size: 128),
                                   const SizedBox(height: 30),
                                   Text(t.sendTab.placeItems, style: Theme.of(context).textTheme.titleLarge),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              bottomNavigationBar: sizingInformation.isMobile
