@@ -358,3 +358,13 @@ Future<void> _pickClipboard(BuildContext context, Ref ref) async {
           ),
         );
     return;
+  }
+
+  final List<String> files = await Pasteboard.files();
+  if (files.isNotEmpty) {
+    await ref
+        .redux(selectedSendingFilesProvider)
+        .dispatchAsync(
+          AddFilesAction(
+            files: files.map((e) => XFile(e)).toList(),
+            converter: (file) async {
