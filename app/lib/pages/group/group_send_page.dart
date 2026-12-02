@@ -385,25 +385,14 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: textColor,
-                          letterSpacing: -0.5,
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF166FFF).withOpacity(0.15),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Text(
-                          '${activeGroup.members.length} / $maxGroupCapacity devices ready',
-                          style: const TextStyle(
-                            color: Color(0xFF166FFF),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Ask friends to enter "Group Receive" on the same Wi-Fi',
+                        style: TextStyle(fontSize: 13, color: subtextColor),
+                        textAlign: TextAlign.center,
                       ),
                     ],
                   ),
