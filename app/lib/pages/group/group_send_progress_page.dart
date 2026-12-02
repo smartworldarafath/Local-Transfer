@@ -242,6 +242,21 @@ class GroupSendProgressPage extends StatelessWidget {
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    groupName,
+                                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    '${files.length} files • $totalSizeStr',
+                                    style: TextStyle(fontSize: 14, color: subtextColor),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              isAllDone ? 'Finished' : '${(overallProgress * 100).toInt()}%',
                         ),
                       ),
                     ),
