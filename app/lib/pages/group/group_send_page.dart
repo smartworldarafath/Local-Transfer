@@ -328,6 +328,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                                   color: Colors.green.shade700,
                                 ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            activeGroup.groupName,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
+                            ),
+                            textAlign: TextAlign.center,
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
