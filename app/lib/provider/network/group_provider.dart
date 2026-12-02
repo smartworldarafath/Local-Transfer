@@ -546,6 +546,7 @@ final groupSendProvider = NotifierProvider<GroupSendService, GroupSendState>((re
 
 class GroupSendService extends Notifier<GroupSendState> {
   RawDatagramSocket? _socket;
+  StreamSubscription<RawSocketEvent>? _socketSub;
   Timer? _queryTimer;
   Timer? _cleanupTimer;
 
@@ -558,15 +559,11 @@ class GroupSendService extends Notifier<GroupSendState> {
     if (state.isScanning) return;
 
     try {
-      _socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, groupUdpPort, reuseAddress: true);
-    } catch (_) {
-      try {
-        _socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0, reuseAddress: true);
-      } catch (e) {
-        _logger.warning('Failed to bind group send socket: $e');
-        state = state.copyWith(error: 'Could not open network socket: $e');
-        return;
-      }
+      await _openSocket();
+    } catch (e) {
+      _logger.warning('Failed to bind group send socket: $e');
+      state = state.copyWith(error: 'Could not open network socket: $e');
+      return;
     }
 
     _socket?.broadcastEnabled = true;
