@@ -97,26 +97,21 @@ Map<String, dynamic> deviceToGroupJson(Device d) => {
   'version': d.version,
 };
 
-Device deviceFromGroupJson(Map<String, dynamic> map) => Device(
-  signalingId: null,
-  ip: map['ip'] as String?,
-  port: (map['port'] as num?)?.toInt() ?? 53317,
-  https: map['https'] as bool? ?? true,
-  fingerprint: map['fingerprint'] as String? ?? '',
-  alias: map['alias'] as String? ?? 'Device',
-  deviceModel: map['deviceModel'] as String?,
-  deviceType: DeviceType.values.firstWhereOrNull((t) => t.name == map['deviceType']) ?? DeviceType.desktop,
-  download: map['download'] as bool? ?? false,
-  version: map['version'] as String? ?? '2.2',
-  channels: [
-    if (map['ip'] != null)
-      HttpChannel(
-        host: map['ip'] as String,
-        port: (map['port'] as num?)?.toInt() ?? 53317,
-        https: map['https'] as bool? ?? true,
-      ),
-  ],
-);
+Device deviceFromGroupJson(Map<String, dynamic> map, {String? fallbackIp}) {
+  final rawIp = map['ip'] as String?;
+  final resolvedIp = (rawIp != null && rawIp.isNotEmpty && rawIp != '-') ? rawIp : fallbackIp;
+  final port = (map['port'] as num?)?.toInt() ?? 53317;
+  final https = map['https'] as bool? ?? true;
+
+  return Device(
+    signalingId: null,
+    ip: resolvedIp,
+    port: port,
+    https: https,
+    fingerprint: map['fingerprint'] as String? ?? '',
+    alias: map['alias'] as String? ?? 'Device',
+    deviceModel: map['deviceModel'] as String?,
+    deviceType: DeviceType.values.firstWhereOrNull((t) => t.name == map['deviceType']) ?? DeviceType.desktop,
 
 // -------------------------------------------------------------
 // Group Receive State & Service
