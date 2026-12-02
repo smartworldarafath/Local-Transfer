@@ -18,3 +18,13 @@ class AddFileDialog extends StatelessWidget {
   });
 
   static Future<void> open({
+    required BuildContext context,
+    required List<FilePickerOption> options,
+    bool popUntilRoot = true,
+  }) async {
+    if (checkPlatformIsDesktop()) {
+      await showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: Text(t.dialogs.addFile.title),
+          content: ConstrainedBox(
