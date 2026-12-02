@@ -685,7 +685,12 @@ class GroupSendService extends Notifier<GroupSendState> {
             updatedGroups[groupId] = currentGroup.copyWith(members: updatedMembers);
           }
 
-          state = state.copyWith(groups: updatedGroups);
+          final nextSelected = updatedGroups.containsKey(state.selectedGroupId) ? state.selectedGroupId : updatedGroups.keys.firstOrNull;
+          state = state.copyWith(
+            groups: updatedGroups,
+            selectedGroupId: nextSelected,
+            clearSelectedGroupId: nextSelected == null,
+          );
         }
       }
     } catch (_) {}
