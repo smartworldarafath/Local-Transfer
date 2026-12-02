@@ -188,6 +188,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     border: Border.all(color: Colors.red.withValues(alpha: 0.35)),
                   ),
                   child: Row(
+                    children: [
+                      const Icon(Icons.wifi_off_rounded, color: Colors.redAccent),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          sendState.error!,
+                          style: TextStyle(color: textColor, fontSize: 13),
+                        ),
+                      ),
+                      TextButton(
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
