@@ -170,6 +170,15 @@ class GroupSendProgressPage extends StatelessWidget {
                                   ),
                                 ],
                               ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: isAllDone ? Colors.green.withValues(alpha: 0.15) : const Color(0xFF166FFF).withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                isAllDone ? 'Finished' : '${(overallProgress * 100).toInt()}%',
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
