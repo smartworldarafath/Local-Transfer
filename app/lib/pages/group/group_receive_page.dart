@@ -312,6 +312,18 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                 final dev = entry.value;
                 final isSelf = entry.key == myKey;
 
+                final cardContent = Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.05),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(dev.deviceType.icon, color: textColor, size: 24),
                       ),
                       textAlign: TextAlign.center,
                     ),
