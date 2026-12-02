@@ -28,3 +28,18 @@ void main() {
       expect((fromMissing.channels.first as HttpChannel).host, '192.168.1.42');
 
       final fromDash = deviceFromGroupJson({
+        'ip': '-',
+        'port': 53317,
+        'https': true,
+        'fingerprint': 'abc',
+        'alias': 'iPad Pro',
+        'deviceType': 'mobile',
+      }, fallbackIp: '192.168.1.43');
+
+      expect(fromDash.ip, '192.168.1.43');
+      expect((fromDash.channels.first as HttpChannel).host, '192.168.1.43');
+    });
+
+    test('deviceToGroupJson roundtrips cleanly', () {
+      const device = Device(
+        signalingId: null,
