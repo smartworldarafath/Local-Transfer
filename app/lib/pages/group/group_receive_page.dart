@@ -89,6 +89,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
           leading: isAiUi
               ? Padding(
                   padding: const EdgeInsets.all(8.0),
+                  child: LiquidGlassButton(
+                    borderRadius: BorderRadius.circular(20),
+                    padding: EdgeInsets.zero,
+                    tintColor: isDark ? null : Colors.white.withValues(alpha: 0.92),
+                    onTap: () => context.pop(),
+                    child: Icon(
+                      useCupertinoBack ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back_rounded,
+                      size: 18,
+                      color: textColor,
+                    ),
         ),
       ),
       body: ResponsiveListView(
