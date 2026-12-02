@@ -330,6 +330,16 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
       await triggerDiscoveryRefresh();
     } catch (e) {
       _logger.warning('Failed to rebind group receive socket: $e');
+    }
+  }
+
+  Future<void> triggerDiscoveryRefresh() async {
+    try {
+      ref.redux(localIpProvider).dispatch(InitLocalIpAction());
+      unawaited(ref.global.dispatchAsync(StartSmartScan()));
+    } catch (_) {}
+    _broadcastQuery();
+    _broadcastHeartbeat();
   }
 
   void _handleDatagram(Datagram dg) {
