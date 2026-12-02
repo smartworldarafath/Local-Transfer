@@ -193,3 +193,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              Icons.groups_rounded,
+                                              color: Color(0xFF166FFF),
+                                              size: 22,
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Text(
+                                              'Group Receive',
+                                              style: TextStyle(
+                                                color: isDark ? Colors.white : Colors.black87,
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                              ),
+                                            ),
