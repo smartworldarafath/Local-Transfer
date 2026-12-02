@@ -475,7 +475,7 @@ class _RecipientStatusCard extends StatelessWidget {
                 value: progress,
                 minHeight: 4,
                 valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF166FFF)),
-                backgroundColor: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
+                backgroundColor: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.05),
               ),
             ),
           ],
@@ -489,9 +489,9 @@ class _RecipientStatusCard extends StatelessWidget {
         child: LiquidGlassMaterial(
           borderRadius: BorderRadius.circular(18),
           blurSigma: 14,
-          tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.60) : Colors.white.withOpacity(0.65),
+          tintColor: isDark ? const Color(0xFF1E2430).withValues(alpha: 0.60) : Colors.white.withValues(alpha: 0.65),
           border: Border.all(
-            color: isDark ? Colors.white.withOpacity(0.10) : Colors.white.withOpacity(0.60),
+            color: isDark ? Colors.white.withValues(alpha: 0.10) : Colors.white.withValues(alpha: 0.60),
             width: 1.0,
           ),
           child: content,
