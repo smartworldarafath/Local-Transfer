@@ -305,6 +305,16 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     final multicastGroup = ref.read(settingsProvider).multicastGroup;
     final socket = await _bindGroupSocket(multicastGroup: multicastGroup);
     _socket = socket;
+
+    _socketSub = socket.listen(
+      (event) {
+        if (event == RawSocketEvent.read) {
+          Datagram? dg;
+          while ((dg = _socket?.receive()) != null) {
+            _handleDatagram(dg!);
+          }
+        }
+      },
   }
 
   void _handleDatagram(Datagram dg) {
