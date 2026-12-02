@@ -153,6 +153,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
+                          groupState.error!,
+                          style: TextStyle(color: textColor, fontSize: 13),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => unawaited(_groupReceiveService?.start()),
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
                       children: [
                         Container(
                           width: 8,
