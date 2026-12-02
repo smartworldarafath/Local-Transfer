@@ -383,3 +383,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
     );
   }
 }
+
+class _CornerButtons extends StatelessWidget {
+  final bool showAdvanced;
+  final bool showHistoryButton;
+  final Future<void> Function() toggleAdvanced;
+
+  const _CornerButtons({
+    required this.showAdvanced,
+    required this.showHistoryButton,
+    required this.toggleAdvanced,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
