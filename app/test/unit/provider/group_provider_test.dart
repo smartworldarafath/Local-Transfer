@@ -53,3 +53,18 @@ void main() {
         deviceType: DeviceType.mobile,
         download: false,
         channels: [HttpChannel(host: '192.168.0.10', port: 53317, https: true)],
+      );
+
+      final json = deviceToGroupJson(device);
+      final parsed = deviceFromGroupJson(json);
+
+      expect(parsed.ip, device.ip);
+      expect(parsed.port, device.port);
+      expect(parsed.https, device.https);
+      expect(parsed.fingerprint, device.fingerprint);
+      expect(parsed.alias, device.alias);
+      expect(parsed.deviceModel, device.deviceModel);
+      expect(parsed.deviceType, device.deviceType);
+    });
+  });
+}
