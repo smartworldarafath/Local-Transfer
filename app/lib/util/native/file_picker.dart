@@ -343,3 +343,18 @@ Future<void> _pickClipboard(BuildContext context, Ref ref) async {
       } catch (e) {
         // Fail to convert to png, proceed with existing bmp
       }
+    }
+
+    final now = DateTime.now();
+    final fileName =
+        'clipboard_${now.year}-${now.month.twoDigitString}-${now.day.twoDigitString}_${now.hour.twoDigitString}-${now.minute.twoDigitString}.$imageType';
+    ref
+        .redux(selectedSendingFilesProvider)
+        .dispatch(
+          AddBinaryAction(
+            bytes: currImage,
+            fileType: FileType.image,
+            fileName: fileName,
+          ),
+        );
+    return;
