@@ -268,3 +268,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                           // Receive via link Pill Button
                           context.ref.watch(uiThemeProvider) == UiTheme.aiUi
                               ? LiquidGlassMaterial(
+                                  borderRadius: BorderRadius.circular(29),
+                                  blurSigma: 16,
+                                  tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.60) : Colors.white.withOpacity(0.65),
+                                  border: Border.all(
+                                    color: isDark ? Colors.white.withOpacity(0.12) : Colors.white.withOpacity(0.65),
+                                    width: 1.0,
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(29),
+                                      onTap: () async {
+                                        await context.push(() => const WebSharePage());
+                                      },
+                                      child: Padding(
