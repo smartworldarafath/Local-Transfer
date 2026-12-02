@@ -438,6 +438,21 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                   border: Border.all(
                     color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.06),
                   ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.info_outline_rounded, color: Color(0xFF166FFF), size: 22),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Keep this screen open',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
                       ),
                     ),
                   ],
