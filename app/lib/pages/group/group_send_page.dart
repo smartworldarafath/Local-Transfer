@@ -378,11 +378,12 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                           color: Color(0xFF166FFF),
                         ),
                       ),
+                      const SizedBox(height: 16),
                       Text(
-                        activeGroup.groupName,
+                        'Searching for Group Receive devices...',
                         style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                           color: textColor,
                           letterSpacing: -0.5,
                         ),
