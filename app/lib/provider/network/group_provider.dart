@@ -641,7 +641,7 @@ class GroupSendService extends Notifier<GroupSendState> {
 
         if (devMap == null || groupId == null || groupName == null) return;
 
-        final device = deviceFromGroupJson(devMap);
+        final device = deviceFromGroupJson(devMap, fallbackIp: dg.address.address);
         final key = device.fingerprint.isNotEmpty ? device.fingerprint : (device.ip ?? '');
         if (key.isEmpty) return;
 
@@ -678,7 +678,12 @@ class GroupSendService extends Notifier<GroupSendState> {
         if (groupId != null && state.groups.containsKey(groupId)) {
           final currentGroup = state.groups[groupId]!;
           final updatedMembers = Map<String, Device>.from(currentGroup.members)..remove(leaveKey);
-          final updatedGroups = Map<String, DiscoveredGroup>.from(state.groups)..[groupId] = currentGroup.copyWith(members: updatedMembers);
+          final updatedGroups = Map<String, DiscoveredGroup>.from(state.groups);
+          if (updatedMembers.isEmpty) {
+            updatedGroups.remove(groupId);
+          } else {
+            updatedGroups[groupId] = currentGroup.copyWith(members: updatedMembers);
+          }
 
           state = state.copyWith(groups: updatedGroups);
         }
