@@ -103,3 +103,15 @@ class CrossFileConverters {
       size: await file.length(),
       asset: null,
       path: app.apkFilePath,
+      bytes: null,
+      lastModified: null,
+      lastAccessed: null,
+    );
+  }
+}
+
+extension CompareFile on CrossFile {
+  bool isSameFile({required CrossFile otherFile}) {
+    return (path ?? '') == (otherFile.path ?? '');
+  }
+}
