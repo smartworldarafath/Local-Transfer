@@ -437,6 +437,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                                   fontWeight: FontWeight.bold,
                                   color: textColor,
                                 ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                dev.deviceModel ?? dev.ip ?? 'Wi-Fi Peer',
+                                style: TextStyle(fontSize: 13, color: subtextColor),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                         children: [
                           Container(
                             width: 8,
