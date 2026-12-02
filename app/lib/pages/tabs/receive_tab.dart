@@ -208,3 +208,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                                 fontSize: 16,
                                               ),
                                             ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : Container(
+                                  height: 58,
+                                  decoration: BoxDecoration(
+                                    color: isDark ? const Color(0xFF1E2430) : const Color(0xFFE9EDF5),
