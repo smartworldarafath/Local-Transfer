@@ -498,3 +498,18 @@ class _InfoBox extends StatelessWidget {
         alignment: Alignment.topRight,
         child: SafeArea(
           child: Padding(
+            padding: const EdgeInsets.only(top: 70, right: 20),
+            child: Material(
+              color: isDark ? const Color(0xFF1E2430) : Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              elevation: 8,
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 320),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.06),
+                  ),
+                ),
+                padding: const EdgeInsets.all(18),
+                child: Table(
