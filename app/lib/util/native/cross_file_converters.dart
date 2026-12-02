@@ -43,3 +43,13 @@ class CrossFileConverters {
       path: kIsWeb ? null : file.path,
       bytes: kIsWeb ? await file.readAsBytes() : null, // we can fetch it now because in Web it is already there
       lastModified: metadata?.modified,
+      lastAccessed: metadata?.accessed,
+    );
+  }
+
+  static Future<CrossFile> convertFile(File file) async {
+    final metadata = await readFileMetadata(path: file.path);
+    return CrossFile(
+      name: file.path.fileName,
+      fileType: file.path.fileName.guessFileType(),
+      size: await file.length(),
