@@ -61,8 +61,9 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
 
   @override
   void dispose() {
+    _lifecycleListener.dispose();
     _pulseController.dispose();
-    context.ref.notifier(groupSendProvider).stop();
+    _groupSendService?.stop();
     super.dispose();
   }
 
@@ -70,6 +71,7 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
     await AddFileDialog.open(
       context: context,
       options: pickerOptions,
+      popUntilRoot: false,
     );
   }
 
