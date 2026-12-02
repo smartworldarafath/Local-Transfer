@@ -68,3 +68,13 @@ class AddFileDialog extends StatelessWidget {
       children: [
         ...options.map((option) {
           return BigButton(
+            icon: option.icon,
+            label: option.label,
+            filled: true,
+            onTap: () async {
+              final ref = context.ref;
+              await ref.global.dispatchAsync(
+                PickFileAction(
+                  option: option,
+                  context: context,
+                  popUntilRoot: popUntilRoot,
