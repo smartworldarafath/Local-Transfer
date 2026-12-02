@@ -325,7 +325,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                         ),
                         child: Icon(dev.deviceType.icon, color: textColor, size: 24),
                       ),
-                      textAlign: TextAlign.center,
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    dev.alias,
                     ),
                     const SizedBox(height: 8),
                     Container(
