@@ -200,6 +200,21 @@ class GroupSendProgressPage extends StatelessWidget {
                             ),
                           ),
                         ),
+                        const SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '$completedCount / ${targets.length} completed',
+                              style: TextStyle(fontSize: 13, color: subtextColor),
+                            ),
+                            if (declinedCount > 0)
+                              Text(
+                                '$declinedCount declined/failed',
+                                style: const TextStyle(fontSize: 13, color: Colors.orange),
+                              ),
+                          ],
+                        ),
                       ],
                     ),
                     const SizedBox(height: 18),
