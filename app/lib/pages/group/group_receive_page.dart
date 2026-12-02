@@ -226,18 +226,17 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                             style: const TextStyle(
                               color: Color(0xFF166FFF),
                               fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      groupState.groupName,
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        color: textColor,
-                        letterSpacing: -0.5,
+                  ),
+                )
+              else
+                Card(
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       ),
                       textAlign: TextAlign.center,
                     ),
