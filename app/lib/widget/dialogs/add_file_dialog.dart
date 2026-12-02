@@ -78,3 +78,17 @@ class AddFileDialog extends StatelessWidget {
                   option: option,
                   context: context,
                   popUntilRoot: popUntilRoot,
+                ),
+              );
+              if (popUntilRoot) {
+                ref.global.dispatch(NavigateAction.popUntilRoot());
+              } else if (context.mounted) {
+                context.pop();
+              }
+            },
+          );
+        }),
+      ],
+    );
+  }
+}
