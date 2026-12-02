@@ -342,6 +342,16 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     _broadcastHeartbeat();
   }
 
+  void _refreshSelfMember() {
+    final myDevice = ref.read(deviceFullInfoProvider);
+    final myKey = myDevice.fingerprint.isNotEmpty ? myDevice.fingerprint : (myDevice.ip ?? 'local');
+    _lastSeen[myKey] = DateTime.now();
+    if (state.members[myKey] != myDevice) {
+      final updated = Map<String, Device>.from(state.members)..[myKey] = myDevice;
+      state = state.copyWith(members: updated);
+    }
+  }
+
   void _handleDatagram(Datagram dg) {
     try {
       final jsonStr = utf8.decode(dg.data);
@@ -355,7 +365,7 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
 
         if (devMap == null || incomingGroupId == null || incomingGroupName == null) return;
 
-        final device = deviceFromGroupJson(devMap);
+        final device = deviceFromGroupJson(devMap, fallbackIp: dg.address.address);
         final key = device.fingerprint.isNotEmpty ? device.fingerprint : (device.ip ?? '');
         if (key.isEmpty) return;
 
