@@ -147,6 +147,21 @@ Future<RawDatagramSocket> _bindGroupSocket({required String multicastGroup}) asy
 
   socket.broadcastEnabled = true;
 
+  // Joining multicast improves discovery across Apple/Android routers,
+  // but sideloaded iOS builds without the multicast entitlement may throw
+  // SocketException; treat that as non-fatal because unicast/broadcast remain active.
+  try {
+    socket.joinMulticast(InternetAddress(multicastGroup));
+  } catch (e) {
+    _logger.fine('Multicast join skipped ($multicastGroup): $e');
+  }
+
+  return socket;
+}
+
+/// Sends a group control packet across all local discovery channels:
+/// global broadcast, subnet broadcast, multicast group, and direct unicast to
+/// already-discovered peers (critical on iOS when multicast entitlement is absent).
 
 // -------------------------------------------------------------
 // Group Receive State & Service
