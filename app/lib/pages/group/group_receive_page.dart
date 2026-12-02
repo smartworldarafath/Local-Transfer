@@ -69,17 +69,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
     final groupState = context.watch(groupReceiveProvider);
     final myDevice = context.watch(deviceFullInfoProvider);
     final myKey = myDevice.fingerprint.isNotEmpty ? myDevice.fingerprint : (myDevice.ip ?? 'local');
+    final useCupertinoBack = checkPlatform([TargetPlatform.iOS, TargetPlatform.macOS]);
 
     final textColor = isDark ? Colors.white : Colors.black87;
     final subtextColor = isDark ? Colors.white70 : Colors.black54;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Group Receive'),
-        centerTitle: true,
-        leading: CustomIconButton(
-          onPressed: () => context.pop(),
-          child: const Icon(Icons.arrow_back),
+    return AiUiContainer(
+      child: Scaffold(
+        backgroundColor: isAiUi ? Colors.transparent : theme.scaffoldBackgroundColor,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
         ),
       ),
       body: ResponsiveListView(
