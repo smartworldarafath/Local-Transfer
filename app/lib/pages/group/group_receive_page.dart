@@ -428,6 +428,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
               }),
 
               const SizedBox(height: 20),
+
+              // Instructions Card
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.03),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.06),
+                  ),
                       ),
                     ),
                   ],
