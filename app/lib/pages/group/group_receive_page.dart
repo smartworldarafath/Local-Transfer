@@ -25,6 +25,8 @@ class GroupReceivePage extends StatefulWidget {
 class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerProviderStateMixin, Refena {
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnimation;
+  late final AppLifecycleListener _lifecycleListener;
+  GroupReceiveService? _groupReceiveService;
 
   @override
   void initState() {
@@ -38,8 +40,11 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutCubic),
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.ref.notifier(groupReceiveProvider).start();
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        unawaited(_groupReceiveService?.rebindIfActive());
+      },
+    );
     });
   }
 
