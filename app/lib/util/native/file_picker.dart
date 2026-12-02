@@ -283,3 +283,13 @@ Future<void> _pickMedia(BuildContext context, Ref ref) async {
     if (!context.mounted) return;
 
     final oldBrightness = Theme.of(context).brightness;
+    final List<AssetEntity>? result = await AssetPicker.pickAssets(
+      context,
+      pickerConfig: const AssetPickerConfig(maxAssets: 999, textDelegate: TranslatedAssetPickerTextDelegate()),
+    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // restore brightness for Android / iOS
+      await sleepAsync(500);
+      if (context.mounted) {
+        await updateSystemOverlayStyleWithBrightness(oldBrightness);
