@@ -47,8 +47,15 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutCubic),
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.ref.notifier(groupSendProvider).start();
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        unawaited(_groupSendService?.rebindIfActive());
+      },
+    );
+
+    ensureRef((ref) async {
+      _groupSendService = ref.notifier(groupSendProvider);
+      await _groupSendService?.start();
     });
   }
 
