@@ -448,40 +448,6 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     }
   }
 
-  void _sendPacket(Map<String, dynamic> data) {
-    if (_socket == null) return;
-    try {
-      final bytes = utf8.encode(jsonEncode(data));
-      final localIps = ref.read(localIpProvider).localIps;
-      final nearbyDevices = ref.read(nearbyDevicesProvider).allDevices.values;
-
-      // 1. Broadcast to 255.255.255.255
-      try {
-        _socket?.send(bytes, InternetAddress('255.255.255.255'), groupUdpPort);
-      } catch (_) {}
-
-      // 2. Broadcast to subnet broadcast
-      for (final ip in localIps) {
-        final parts = ip.split('.');
-        if (parts.length == 4) {
-          try {
-            final subnetBroadcast = '${parts[0]}.${parts[1]}.${parts[2]}.255';
-            _socket?.send(bytes, InternetAddress(subnetBroadcast), groupUdpPort);
-          } catch (_) {}
-        }
-      }
-
-      // 3. Unicast to discovered nearby devices
-      for (final dev in nearbyDevices) {
-        if (dev.ip != null) {
-          try {
-            _socket?.send(bytes, InternetAddress(dev.ip!), groupUdpPort);
-          } catch (_) {}
-        }
-      }
-    } catch (_) {}
-  }
-
   void stop() {
     if (!state.isActive) return;
 
@@ -494,11 +460,13 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
         'fingerprint': myKey,
         'ip': myDevice.ip,
       };
-      _sendPacket(leavePacket);
+      _sendGroupPacket(socket: _socket, ref: ref, data: leavePacket);
     } catch (_) {}
 
     _heartbeatTimer?.cancel();
     _cleanupTimer?.cancel();
+    unawaited(_socketSub?.cancel());
+    _socketSub = null;
     _socket?.close();
     _socket = null;
     _lastSeen.clear();
