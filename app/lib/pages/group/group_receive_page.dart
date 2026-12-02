@@ -45,13 +45,18 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
         unawaited(_groupReceiveService?.rebindIfActive());
       },
     );
+
+    ensureRef((ref) async {
+      _groupReceiveService = ref.notifier(groupReceiveProvider);
+      await _groupReceiveService?.start();
     });
   }
 
   @override
   void dispose() {
+    _lifecycleListener.dispose();
     _pulseController.dispose();
-    context.ref.notifier(groupReceiveProvider).stop();
+    _groupReceiveService?.stop();
     super.dispose();
   }
 
