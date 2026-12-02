@@ -272,6 +272,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                             fontWeight: FontWeight.w800,
                           ),
                           textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(
+                            '${groupState.count} / $maxGroupCapacity devices joined',
                       ),
                       textAlign: TextAlign.center,
                     ),
