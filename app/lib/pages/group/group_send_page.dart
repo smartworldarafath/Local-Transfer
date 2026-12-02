@@ -363,6 +363,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                 // Searching for group state
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Column(
+                    children: [
+                      AnimatedBuilder(
+                        animation: _pulseAnimation,
+                        builder: (context, child) {
+                          return Transform.scale(
+                            scale: animations ? _pulseAnimation.value : 1.0,
+                            child: child,
+                          );
+                        },
+                        child: const AirDropBeacon(
+                          size: 110,
+                          color: Color(0xFF166FFF),
+                        ),
+                      ),
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
