@@ -187,6 +187,21 @@ void _sendGroupPacket({
     // 3. Broadcast to each local IPv4 /24 subnet
     for (final ip in localIps) {
       final parts = ip.split('.');
+      if (parts.length == 4) {
+        try {
+          final subnetBroadcast = '${parts[0]}.${parts[1]}.${parts[2]}.255';
+          socket.send(bytes, InternetAddress(subnetBroadcast), groupUdpPort);
+        } catch (_) {}
+      }
+    }
+
+    // 4. Direct unicast to all peers known by HTTP/multicast discovery
+    for (final dev in nearbyDevices) {
+      if (dev.ip != null && dev.ip != '-') {
+        try {
+          socket.send(bytes, InternetAddress(dev.ip!), groupUdpPort);
+        } catch (_) {}
+      }
 
 // -------------------------------------------------------------
 // Group Receive State & Service
