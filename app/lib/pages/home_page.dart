@@ -118,3 +118,18 @@ class _HomePageState extends State<HomePage> with Refena {
                     SafeArea(
                       right: false,
                       child: NavigationRail(
+                        selectedIndex: vm.currentTab.index,
+                        onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
+                        extended: sizingInformation.isDesktop,
+                        backgroundColor: isAiUi
+                            ? (Theme.of(context).brightness == Brightness.dark
+                                  ? const Color(0xFF1E2430).withValues(alpha: 0.55)
+                                  : Colors.white.withValues(alpha: 0.55))
+                            : Theme.of(context).cardColorWithElevation,
+                        leading: sizingInformation.isDesktop
+                            ? const Column(
+                                children: [
+                                  SizedBox(height: 20),
+                                  Text(
+                                    'Local Transfer',
+                                    style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
