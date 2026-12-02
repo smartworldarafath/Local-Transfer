@@ -448,3 +448,18 @@ class _CornerButtons extends StatelessWidget {
                 AnimatedOpacity(
                   opacity: showHistoryButton ? 1 : 0,
                   duration: const Duration(milliseconds: 200),
+                  child: buildButton(
+                    iconBtn: IconButton(
+                      icon: Icon(Icons.history, color: iconColor, size: 22),
+                      tooltip: t.receiveHistoryPage.title,
+                      onPressed: () async {
+                        await context.push(() => const ReceiveHistoryPage());
+                      },
+                    ),
+                  ),
+                ),
+              const SizedBox(width: 12),
+              buildButton(
+                key: const ValueKey('info-btn'),
+                iconBtn: IconButton(
+                  icon: Icon(Icons.info_outline, color: iconColor, size: 22),
