@@ -373,3 +373,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
           showAdvanced: _showAdvanced,
         ),
 
+        // Top-Right Circular Action Buttons (History + Info)
+        _CornerButtons(
+          showAdvanced: _showAdvanced,
+          showHistoryButton: _showHistoryButton,
+          toggleAdvanced: _toggleAdvanced,
+        ),
+      ],
+    );
+  }
+}
