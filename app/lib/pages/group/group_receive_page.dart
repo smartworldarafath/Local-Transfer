@@ -302,6 +302,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
+                  color: textColor,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // List of joined members
+              ...groupState.members.entries.map((entry) {
+                final dev = entry.value;
+                final isSelf = entry.key == myKey;
+
                       ),
                       textAlign: TextAlign.center,
                     ),
