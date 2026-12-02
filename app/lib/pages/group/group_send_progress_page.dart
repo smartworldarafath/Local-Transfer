@@ -93,6 +93,21 @@ class GroupSendProgressPage extends StatelessWidget {
         backgroundColor: isAiUi ? Colors.transparent : theme.scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          title: Text(
+            groupName,
+            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          leading: isAiUi
+              ? Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: LiquidGlassButton(
+                    borderRadius: BorderRadius.circular(20),
+                    padding: EdgeInsets.zero,
+                    tintColor: isDark ? null : Colors.white.withValues(alpha: 0.92),
+                    onTap: () => context.pop(),
         ),
       ),
       body: ResponsiveListView(
