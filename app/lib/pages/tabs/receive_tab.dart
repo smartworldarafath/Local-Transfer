@@ -43,3 +43,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
       duration: const Duration(milliseconds: 2400),
     )..repeat(reverse: true);
 
+    _pulseAnimation = Tween<double>(begin: 0.96, end: 1.04).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutCubic),
+    );
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
