@@ -214,6 +214,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: subtextColor,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: sendState.groups.values.map((grp) {
+                    final selected = grp.groupId == activeGroup?.groupId;
+                    return ChoiceChip(
+                      label: Text('${grp.groupName} (${grp.members.length})'),
                         children: [
                           Container(
                             width: 8,
