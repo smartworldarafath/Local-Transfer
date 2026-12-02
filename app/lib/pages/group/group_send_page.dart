@@ -198,13 +198,22 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                         ),
                       ),
                       TextButton(
+                        onPressed: () => unawaited(_groupSendService?.start()),
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+              ],
+
+              // Group Selector when multiple Wi-Fi groups are active
+              if (sendState.groups.length > 1) ...[
+                Text(
+                  'Available Groups',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: subtextColor,
                         children: [
                           Container(
                             width: 8,
