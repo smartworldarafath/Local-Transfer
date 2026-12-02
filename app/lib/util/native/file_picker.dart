@@ -43,3 +43,13 @@ enum FilePickerOption {
   clipboard(Icons.paste);
 
   const FilePickerOption(this.icon);
+
+  final IconData icon;
+
+  String get label {
+    switch (this) {
+      case FilePickerOption.file:
+        return t.sendTab.picker.file;
+      case FilePickerOption.folder:
+        return t.sendTab.picker.folder;
+      case FilePickerOption.media:
