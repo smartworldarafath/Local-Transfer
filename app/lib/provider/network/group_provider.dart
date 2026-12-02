@@ -202,6 +202,9 @@ void _sendGroupPacket({
           socket.send(bytes, InternetAddress(dev.ip!), groupUdpPort);
         } catch (_) {}
       }
+    }
+  } catch (_) {}
+}
 
 // -------------------------------------------------------------
 // Group Receive State & Service
@@ -231,6 +234,7 @@ class GroupReceiveState {
     bool? isActive,
     Map<String, Device>? members,
     String? error,
+    bool clearError = false,
   }) => GroupReceiveState(
     groupId: groupId ?? this.groupId,
     groupName: groupName ?? this.groupName,
