@@ -453,6 +453,15 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: textColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'All friends on the same Wi-Fi who enter "Group Receive" will automatically join "${groupState.groupName}". When the sender initiates the transfer, all members receive files simultaneously.',
+                            style: TextStyle(color: subtextColor, fontSize: 13, height: 1.4),
+                          ),
+                        ],
                       ),
                     ),
                   ],
