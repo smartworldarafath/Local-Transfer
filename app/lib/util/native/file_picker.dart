@@ -203,3 +203,18 @@ Future<void> _pickFiles(BuildContext context, Ref ref, {bool popUntilRoot = true
   }
 }
 
+Future<void> _pickFolder(BuildContext context, Ref ref, {bool popUntilRoot = true}) async {
+  if (checkPlatform([TargetPlatform.android])) {
+    try {
+      await Permission.storage.request();
+    } catch (e) {
+      _logger.warning('Failed to request storage permission', e);
+    }
+  }
+
+  if (!context.mounted) {
+    return;
+  }
+
+  // ignore: unawaited_futures
+  showDialog(
