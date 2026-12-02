@@ -282,6 +282,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                           ),
                           child: Text(
                             '${groupState.count} / $maxGroupCapacity devices joined',
+                            style: TextStyle(
+                              color: theme.colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                       ),
                       textAlign: TextAlign.center,
                     ),
