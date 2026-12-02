@@ -247,6 +247,21 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                           children: [
                             Container(
                               width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: Colors.green,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Wi-Fi Group Active',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.green.shade700,
+                              ),
+                            ),
                       ),
                       textAlign: TextAlign.center,
                     ),
