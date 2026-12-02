@@ -240,7 +240,7 @@ class GroupReceiveState {
     groupName: groupName ?? this.groupName,
     isActive: isActive ?? this.isActive,
     members: members ?? this.members,
-    error: error ?? this.error,
+    error: clearError ? null : (error ?? this.error),
   );
 }
 
@@ -250,6 +250,7 @@ final groupReceiveProvider = NotifierProvider<GroupReceiveService, GroupReceiveS
 
 class GroupReceiveService extends Notifier<GroupReceiveState> {
   RawDatagramSocket? _socket;
+  StreamSubscription<RawSocketEvent>? _socketSub;
   Timer? _heartbeatTimer;
   Timer? _cleanupTimer;
   final Map<String, DateTime> _lastSeen = {};
@@ -267,15 +268,11 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     if (state.isActive) return;
 
     try {
-      _socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, groupUdpPort, reuseAddress: true);
-    } catch (_) {
-      try {
-        _socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0, reuseAddress: true);
-      } catch (e) {
-        _logger.warning('Failed to bind group receive socket: $e');
-        state = state.copyWith(error: 'Could not open network socket: $e');
-        return;
-      }
+      await _openSocket();
+    } catch (e) {
+      _logger.warning('Failed to bind group receive socket: $e');
+      state = state.copyWith(error: 'Could not open network socket: $e');
+      return;
     }
 
     _socket?.broadcastEnabled = true;
