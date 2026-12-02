@@ -423,3 +423,18 @@ class _CornerButtons extends StatelessWidget {
       }
       return Container(
         key: key,
+        width: 46,
+        height: 46,
+        decoration: BoxDecoration(
+          color: buttonBg,
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.06),
+          ),
+        ),
+        child: iconBtn,
+      );
+    }
+
+    return Align(
+      alignment: Alignment.topRight,
