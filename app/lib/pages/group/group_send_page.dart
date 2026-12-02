@@ -173,20 +173,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
             const SizedBox(width: 6),
           ],
         ),
-      ),
-      body: ResponsiveListView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        children: [
-          // Active Group Card
-          if (activeGroup != null)
-            if (isAiUi)
-              LiquidGlassMaterial(
-                borderRadius: BorderRadius.circular(24),
-                blurSigma: 16,
-                tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.65) : Colors.white.withOpacity(0.70),
-                border: Border.all(
-                  color: isDark ? Colors.white.withOpacity(0.12) : Colors.white.withOpacity(0.65),
-                  width: 1.0,
+        body: SafeArea(
+          top: false,
+          child: ResponsiveListView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            children: [
+              if (sendState.error != null) ...[
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.red.withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
