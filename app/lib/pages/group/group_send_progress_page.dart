@@ -108,6 +108,16 @@ class GroupSendProgressPage extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     tintColor: isDark ? null : Colors.white.withValues(alpha: 0.92),
                     onTap: () => context.pop(),
+                    child: Icon(
+                      useCupertinoBack ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back_rounded,
+                      size: 18,
+                      color: textColor,
+                    ),
+                  ),
+                )
+              : CustomIconButton(
+                  onPressed: () => context.pop(),
+                  child: Icon(useCupertinoBack ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back),
         ),
       ),
       body: ResponsiveListView(
