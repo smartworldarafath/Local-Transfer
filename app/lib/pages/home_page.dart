@@ -53,3 +53,18 @@ class HomePage extends StatefulWidget {
 
   @override
   State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> with Refena {
+  bool _dragAndDropIndicator = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    ensureRef((ref) async {
+      ref.redux(homePageControllerProvider).dispatch(ChangeTabAction(widget.initialTab));
+      await postInit(context, ref, widget.appStart);
+    });
+  }
+
