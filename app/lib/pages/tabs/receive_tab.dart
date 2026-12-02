@@ -218,3 +218,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                   height: 58,
                                   decoration: BoxDecoration(
                                     color: isDark ? const Color(0xFF1E2430) : const Color(0xFFE9EDF5),
+                                    borderRadius: BorderRadius.circular(29),
+                                    border: Border.all(
+                                      color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.06),
+                                      width: 1,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(isDark ? 0.35 : 0.06),
+                                        blurRadius: 16,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
