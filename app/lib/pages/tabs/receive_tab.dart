@@ -523,3 +523,18 @@ class _InfoBox extends StatelessWidget {
                       children: [
                         Text(t.receiveTab.infoBox.alias, style: const TextStyle(fontWeight: FontWeight.bold)),
                         const SizedBox(width: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SelectableText(serverState?.alias ?? '-'),
+                        ),
+                      ],
+                    ),
+                    TableRow(
+                      children: [
+                        Text(t.receiveTab.infoBox.ip, style: const TextStyle(fontWeight: FontWeight.bold)),
+                        const SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (localIps.isEmpty) Text(t.general.unknown),
+                            ...localIps.map((ip) => SelectableText(ip)),
