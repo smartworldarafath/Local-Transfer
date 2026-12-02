@@ -502,6 +502,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     ),
                   );
                 }),
+                const SizedBox(height: 20),
+              ],
+
+              // Selected Files Section
+              Text(
+                'Files to Send (${selectedFiles.length})',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
                         children: [
                           Container(
                             width: 8,
