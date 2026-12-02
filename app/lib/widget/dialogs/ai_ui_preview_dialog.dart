@@ -73,26 +73,22 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // Top Title
+                  const Text(
+                    'Ai Ui',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
 
-              // Carousel of Screens
-              SizedBox(
-                height: 270,
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _previews.length,
-                  onPageChanged: (index) {
-                    setState(() {
-                      _currentPage = index;
-                    });
-                  },
-                  itemBuilder: (context, index) {
-                    final isCurrent = index == _currentPage;
-                    return AnimatedScale(
-                      scale: isCurrent ? 1.0 : 0.92,
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeOutCubic,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  // Carousel of Screens
+                  SizedBox(
+                    height: 270,
+                    child: PageView.builder(
+                      controller: _pageController,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
