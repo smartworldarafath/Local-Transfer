@@ -158,3 +158,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                               ],
                             ),
                           ),
+                        );
+                      },
+                    ),
+                  ),
+
+                  // Bottom Action Buttons: Group Receive & Receive via link
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: (context.ref.watch(uiThemeProvider) == UiTheme.aiUi && MediaQuery.sizeOf(context).width < 700) ? 104 : 24,
+                    ),
