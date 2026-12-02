@@ -566,22 +566,13 @@ class GroupSendService extends Notifier<GroupSendState> {
       return;
     }
 
-    _socket?.broadcastEnabled = true;
-    state = state.copyWith(isScanning: true, error: null);
+    state = state.copyWith(isScanning: true, clearError: true);
 
-    _socket?.listen((event) {
-      if (event == RawSocketEvent.read) {
-        final dg = _socket?.receive();
-        if (dg != null) {
-          _handleDatagram(dg);
-        }
-      }
-    });
-
-    // Send query immediately
-    _broadcastQuery();
+    // Discover peers via HTTP/multicast as well (essential for iOS sideloaded builds)
+    unawaited(triggerDiscoveryRefresh());
 
     // Query every 1.5s
+    _queryTimer?.cancel();
     _queryTimer = Timer.periodic(const Duration(milliseconds: 1500), (_) {
       _broadcastQuery();
     });
