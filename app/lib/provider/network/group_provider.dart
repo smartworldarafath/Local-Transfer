@@ -617,6 +617,15 @@ class GroupSendService extends Notifier<GroupSendState> {
       await triggerDiscoveryRefresh();
     } catch (e) {
       _logger.warning('Failed to rebind group send socket: $e');
+    }
+  }
+
+  Future<void> triggerDiscoveryRefresh() async {
+    try {
+      ref.redux(localIpProvider).dispatch(InitLocalIpAction());
+      unawaited(ref.global.dispatchAsync(StartSmartScan()));
+    } catch (_) {}
+    _broadcastQuery();
   }
 
   void _handleDatagram(Datagram dg) {
