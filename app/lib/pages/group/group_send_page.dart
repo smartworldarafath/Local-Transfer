@@ -578,81 +578,14 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                   style: ElevatedButton.styleFrom(
                     backgroundColor: canSend ? const Color(0xFF166FFF) : (isDark ? Colors.white12 : Colors.black12),
                     foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                    elevation: canSend ? 4 : 0,
                   ),
-                );
-              }
-
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Card(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  margin: EdgeInsets.zero,
-                  elevation: 1,
-                  child: cardContent,
-                ),
-              );
-            }),
-            const SizedBox(height: 20),
-          ],
-
-          // Selected Files Section
-          Text(
-            'Files to Send (${selectedFiles.length})',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
-          ),
-          const SizedBox(height: 12),
-
-          if (selectedFiles.isEmpty)
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              ),
-              onPressed: _pickFiles,
-              icon: const Icon(Icons.add_photo_alternate_rounded, size: 26),
-              label: const Text(
-                'Select Photos, Videos & Files',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-              ),
-            )
-          else
-            Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: isDark ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.04),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.folder_zip_rounded, color: Color(0xFF166FFF), size: 30),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${selectedFiles.length} files selected',
-                              style: TextStyle(fontWeight: FontWeight.bold, color: textColor),
-                            ),
-                            Text(
-                              selectedFiles.fold(0, (prev, curr) => prev + curr.size).asReadableFileSize,
-                              style: TextStyle(fontSize: 13, color: subtextColor),
-                            ),
-                          ],
-                        ),
-                      ),
-                      TextButton.icon(
-                        onPressed: _pickFiles,
-                        icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Add'),
-                      ),
-                    ],
+                  onPressed: canSend ? () => _startGroupTransfer(activeGroup, selectedFiles) : null,
+                  icon: const Icon(Icons.send_rounded),
+                  label: Text(
+                    hasRecipients ? 'Send to Group (${activeGroup.members.length} devices)' : 'Send to Group',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
