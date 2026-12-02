@@ -68,3 +68,18 @@ class _HomePageState extends State<HomePage> with Refena {
     });
   }
 
+  @override
+  Widget build(BuildContext context) {
+    Translations.of(context); // rebuild on locale change
+    final vm = context.watch(homePageControllerProvider);
+
+    return DropTarget(
+      onDragEntered: (_) {
+        setState(() {
+          _dragAndDropIndicator = true;
+        });
+      },
+      onDragExited: (_) {
+        setState(() {
+          _dragAndDropIndicator = false;
+        });
