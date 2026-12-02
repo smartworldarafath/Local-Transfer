@@ -292,6 +292,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                       ],
                     ),
                   ),
+                ),
+
+              const SizedBox(height: 24),
+
+              // Section Title
+              Text(
+                'Connected Devices (${groupState.count})',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                       ),
                       textAlign: TextAlign.center,
                     ),
