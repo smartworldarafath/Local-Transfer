@@ -180,18 +180,13 @@ class GroupSendProgressPage extends StatelessWidget {
                               child: Text(
                                 isAllDone ? 'Finished' : '${(overallProgress * 100).toInt()}%',
                                 style: TextStyle(
-                                  fontSize: 20,
+                                  color: isAllDone ? Colors.green : const Color(0xFF166FFF),
                                   fontWeight: FontWeight.bold,
-                                  color: textColor,
+                                  fontSize: 14,
                                 ),
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${files.length} files • $totalSizeStr',
-                                style: TextStyle(fontSize: 14, color: subtextColor),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
