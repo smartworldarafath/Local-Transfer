@@ -93,3 +93,13 @@ enum FilePickerOption {
         FilePickerOption.folder,
         FilePickerOption.text,
         FilePickerOption.clipboard,
+      ];
+    }
+  }
+}
+
+class PickFileAction extends AsyncGlobalAction {
+  final FilePickerOption option;
+  final BuildContext context;
+  final bool popUntilRoot;
+
