@@ -63,3 +63,16 @@ Future<void> _clear(RootIsolateToken token) async {
                 await for (final entry in directory.list(recursive: false, followLinks: false)) {
                   if (entry is File && !entry.path.fileName.startsWith('.')) {
                     _logger.info('Deleting ${entry.path}');
+                    entry.deleteSync();
+                  }
+                }
+              })
+        : Future.value(),
+  ).wait;
+
+  try {
+    await futures;
+  } catch (e) {
+    _logger.warning('Failed to clear cache: $e');
+  }
+}
