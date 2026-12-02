@@ -488,3 +488,13 @@ class _InfoBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return AnimatedCrossFade(
+      crossFadeState: showAdvanced ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+      duration: const Duration(milliseconds: 200),
+      firstChild: const SizedBox.shrink(),
+      secondChild: Align(
+        alignment: Alignment.topRight,
+        child: SafeArea(
+          child: Padding(
