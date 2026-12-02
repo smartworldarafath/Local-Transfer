@@ -44,38 +44,11 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF28233C),
-                Color(0xFF161A28),
-              ],
-            ),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.16),
-              width: 1.2,
-            ),
-          ),
-          padding: const EdgeInsets.only(top: 20, bottom: 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Top Title
-              const Text(
-                'Ai Ui',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: ClipRRect(
                 ),
               ),
               const SizedBox(height: 18),
