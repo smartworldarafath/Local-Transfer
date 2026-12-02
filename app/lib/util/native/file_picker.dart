@@ -393,3 +393,18 @@ Future<void> _pickClipboard(BuildContext context, Ref ref) async {
     return;
   }
 
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(t.general.noItemInClipboard),
+    ),
+  );
+}
+
+Future<void> _pickApp(BuildContext context) async {
+  // Currently, only Android APK
+  await context.push(() => const ApkPickerPage());
+}
+
+extension on int {
+  String get twoDigitString => toString().padLeft(2, '0');
+}
