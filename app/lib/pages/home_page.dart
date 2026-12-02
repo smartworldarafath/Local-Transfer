@@ -158,3 +158,18 @@ class _HomePageState extends State<HomePage> with Refena {
                             children: const [
                               ReceiveTab(),
                               SendTab(),
+                              SettingsTab(),
+                            ],
+                          ),
+                          if (_dragAndDropIndicator)
+                            Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).scaffoldBackgroundColor,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.file_download, size: 128),
+                                  const SizedBox(height: 30),
+                                  Text(t.sendTab.placeItems, style: Theme.of(context).textTheme.titleLarge),
