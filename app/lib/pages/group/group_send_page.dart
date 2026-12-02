@@ -272,12 +272,20 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                           const SizedBox(height: 8),
                           Text(
                             activeGroup.groupName,
+                            style: TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
+                              color: textColor,
+                              letterSpacing: -0.5,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
                           Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: Colors.green,
-                              shape: BoxShape.circle,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF166FFF).withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(16),
                             ),
                           ),
                           const SizedBox(width: 8),
