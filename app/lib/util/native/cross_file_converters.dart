@@ -93,3 +93,13 @@ class CrossFileConverters {
       lastAccessed: metadata?.accessed,
     );
   }
+
+  static Future<CrossFile> convertApplication(Application app) async {
+    final file = File(app.apkFilePath);
+    return CrossFile(
+      name: '${app.appName.trim()} - v${app.versionName}.apk',
+      fileType: FileType.apk,
+      thumbnail: app is ApplicationWithIcon ? app.icon : null,
+      size: await file.length(),
+      asset: null,
+      path: app.apkFilePath,
