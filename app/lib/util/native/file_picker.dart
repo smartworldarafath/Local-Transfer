@@ -333,3 +333,13 @@ Future<void> _pickClipboard(BuildContext context, Ref ref) async {
     // Adding temporary variable because Dart analyzer somehow doesn't properly downcast Uint8List? to Uint8List
     Uint8List currImage = image;
     String imageType = determineImageType(image);
+
+    // On Windows, Pasteboard read image from clipboard as BMP which is large and inefficient. Attempt to convert to PNG
+    if (imageType == 'bmp') {
+      try {
+        final pngImage = await convertBmpToPng(image);
+        currImage = pngImage;
+        imageType = 'png';
+      } catch (e) {
+        // Fail to convert to png, proceed with existing bmp
+      }
