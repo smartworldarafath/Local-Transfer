@@ -189,52 +189,19 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                         ),
                         const SizedBox(width: 14),
 
-              // Dots Indicator
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(_previews.length, (index) {
-                  final isCurrent = index == _currentPage;
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    width: isCurrent ? 16 : 6,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: isCurrent ? Colors.white : Colors.white.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  );
-                }),
-              ),
-              const SizedBox(height: 24),
-
-              // Action Buttons: Cancel and Apply
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                child: Row(
-                  children: [
-                    // Cancel Button
-                    Expanded(
-                      child: InkWell(
-                        onTap: () => Navigator.of(context).pop(),
-                        borderRadius: BorderRadius.circular(25),
-                        child: Container(
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.12),
+                        // Apply Button
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.of(context).pop();
+                              widget.onApply();
+                            },
                             borderRadius: BorderRadius.circular(25),
-                            border: Border.all(
-                              color: Colors.white.withOpacity(0.18),
-                              width: 1,
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: const Text(
-                            'Cancel',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [Color(0xFF0095FF), Color(0xFF0062FF)],
                             ),
                           ),
                         ),
