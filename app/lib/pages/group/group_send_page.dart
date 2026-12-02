@@ -512,6 +512,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: textColor,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              if (selectedFiles.isEmpty)
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  ),
+                  onPressed: _pickFiles,
+                  icon: const Icon(Icons.add_photo_alternate_rounded, size: 26),
+                  label: const Text(
+                    'Select Photos, Videos & Files',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                         children: [
                           Container(
                             width: 8,
