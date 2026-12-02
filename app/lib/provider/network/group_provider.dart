@@ -172,6 +172,21 @@ void _sendGroupPacket({
     final bytes = utf8.encode(jsonEncode(data));
     final localIps = ref.read(localIpProvider).localIps;
     final nearbyDevices = ref.read(nearbyDevicesProvider).allDevices.values;
+    final multicastGroup = ref.read(settingsProvider).multicastGroup;
+
+    // 1. Broadcast to 255.255.255.255
+    try {
+      socket.send(bytes, InternetAddress('255.255.255.255'), groupUdpPort);
+    } catch (_) {}
+
+    // 2. Multicast group
+    try {
+      socket.send(bytes, InternetAddress(multicastGroup), groupUdpPort);
+    } catch (_) {}
+
+    // 3. Broadcast to each local IPv4 /24 subnet
+    for (final ip in localIps) {
+      final parts = ip.split('.');
 
 // -------------------------------------------------------------
 // Group Receive State & Service
