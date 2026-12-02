@@ -193,3 +193,13 @@ Future<void> _pickFiles(BuildContext context, Ref ref, {bool popUntilRoot = true
     }
     _logger.warning('Failed to pick files', e);
   } finally {
+    if (popUntilRoot) {
+      // ignore: use_build_context_synchronously
+      Routerino.context.popUntilRoot(); // remove loading dialog
+    } else if (loadingShown && Routerino.context.mounted) {
+      // ignore: use_build_context_synchronously
+      Routerino.context.pop();
+    }
+  }
+}
+
