@@ -513,3 +513,13 @@ class _InfoBox extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(18),
                 child: Table(
+                  columnWidths: const {
+                    0: IntrinsicColumnWidth(),
+                    1: IntrinsicColumnWidth(),
+                    2: IntrinsicColumnWidth(),
+                  },
+                  children: [
+                    TableRow(
+                      children: [
+                        Text(t.receiveTab.infoBox.alias, style: const TextStyle(fontWeight: FontWeight.bold)),
+                        const SizedBox(width: 10),
