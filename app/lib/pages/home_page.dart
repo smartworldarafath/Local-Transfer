@@ -133,3 +133,18 @@ class _HomePageState extends State<HomePage> with Refena {
                                   Text(
                                     'Local Transfer',
                                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(height: 20),
+                                ],
+                              )
+                            : null,
+                        destinations: HomeTab.values.map((tab) {
+                          return NavigationRailDestination(
+                            icon: Icon(tab.icon),
+                            label: Text(tab.label),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  Expanded(
