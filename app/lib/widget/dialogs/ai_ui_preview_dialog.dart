@@ -150,13 +150,21 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                           color: isCurrent ? Colors.white : Colors.white.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(3),
                         ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Image.asset(
-                            _previews[index],
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => Container(
-                              color: Colors.white10,
+                      );
+                    }),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Action Buttons: Cancel and Apply
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
+                    child: Row(
+                      children: [
+                        // Cancel Button
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => Navigator.of(context).pop(),
+                            borderRadius: BorderRadius.circular(25),
                               alignment: Alignment.center,
                               child: const Icon(Icons.phone_android, color: Colors.white54, size: 40),
                             ),
