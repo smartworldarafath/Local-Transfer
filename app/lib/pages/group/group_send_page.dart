@@ -397,17 +397,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     ],
                   ),
                 ),
-              )
-            else
-              Card(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+
+              const SizedBox(height: 24),
+
+              // Recipients Section
+              if (activeGroup != null && activeGroup.members.isNotEmpty) ...[
+                Text(
+                  'Recipients (${activeGroup.members.length})',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: textColor,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ...activeGroup.members.values.map((dev) {
                         children: [
                           Container(
                             width: 8,
