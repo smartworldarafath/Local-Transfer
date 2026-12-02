@@ -99,6 +99,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                       size: 18,
                       color: textColor,
                     ),
+                  ),
+                )
+              : CustomIconButton(
+                  onPressed: () => context.pop(),
+                  child: Icon(useCupertinoBack ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back),
+                ),
+          actions: [
+            CustomIconButton(
+              onPressed: () {
+                unawaited(_groupReceiveService?.triggerDiscoveryRefresh());
         ),
       ),
       body: ResponsiveListView(
