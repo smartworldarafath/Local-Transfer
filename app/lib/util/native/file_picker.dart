@@ -268,3 +268,18 @@ Future<void> _pickMedia(BuildContext context, Ref ref) async {
             type: RequestType.common,
             mediaLocation: true,
           ),
+        ),
+      );
+    } else if (checkPlatform([TargetPlatform.iOS])) {
+      final ps = await PhotoManager.requestPermissionExtend();
+      if (!ps.hasAccess) {
+        if (context.mounted) {
+          await showDialog(context: context, builder: (_) => const NoPermissionDialog());
+        }
+        return;
+      }
+    }
+
+    if (!context.mounted) return;
+
+    final oldBrightness = Theme.of(context).brightness;
