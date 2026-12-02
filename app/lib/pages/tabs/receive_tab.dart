@@ -408,3 +408,18 @@ class _CornerButtons extends StatelessWidget {
         return LiquidGlassMaterial(
           key: key,
           borderRadius: BorderRadius.circular(22),
+          blurSigma: 16,
+          tintColor: isDark ? const Color(0xFF1E2430).withOpacity(0.60) : Colors.white.withOpacity(0.68),
+          border: Border.all(
+            color: isDark ? Colors.white.withOpacity(0.14) : Colors.white.withOpacity(0.85),
+            width: 1.1,
+          ),
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: iconBtn,
+          ),
+        );
+      }
+      return Container(
+        key: key,
