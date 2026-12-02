@@ -463,3 +463,13 @@ class _CornerButtons extends StatelessWidget {
                 key: const ValueKey('info-btn'),
                 iconBtn: IconButton(
                   icon: Icon(Icons.info_outline, color: iconColor, size: 22),
+                  onPressed: toggleAdvanced,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
