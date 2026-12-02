@@ -410,21 +410,14 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                       border: Border.all(
                         color: isDark ? Colors.white.withValues(alpha: 0.10) : Colors.white.withValues(alpha: 0.60),
                         width: 1.0,
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF166FFF).withOpacity(0.15),
-                        borderRadius: BorderRadius.circular(16),
                       ),
-                      child: Text(
-                        '${groupState.count} / $maxGroupCapacity devices joined',
-                        style: const TextStyle(
-                          color: Color(0xFF166FFF),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
+                      child: cardContent,
+                    ),
+                  );
+                }
+
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
                       ),
                     ),
                   ],
