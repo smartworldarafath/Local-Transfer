@@ -11,6 +11,8 @@ import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
 import 'package:localsend_app/provider/ui_theme_provider.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/widget/ai_ui_background.dart';
 import 'package:localsend_app/widget/airdrop_beacon.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
 import 'package:localsend_app/widget/dialogs/add_file_dialog.dart';
@@ -27,9 +29,11 @@ class GroupSendPage extends StatefulWidget {
   State<GroupSendPage> createState() => _GroupSendPageState();
 }
 
-class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProviderStateMixin {
+class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProviderStateMixin, Refena {
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnimation;
+  late final AppLifecycleListener _lifecycleListener;
+  GroupSendService? _groupSendService;
 
   @override
   void initState() {
