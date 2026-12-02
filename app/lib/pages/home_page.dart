@@ -108,3 +108,13 @@ class _HomePageState extends State<HomePage> with Refena {
       child: ResponsiveBuilder(
         builder: (sizingInformation) {
           final isAiUi = context.ref.watch(uiThemeProvider) == UiTheme.aiUi;
+          return AiUiContainer(
+            child: Scaffold(
+              extendBody: isAiUi,
+              backgroundColor: isAiUi ? Colors.transparent : null,
+              body: Row(
+                children: [
+                  if (!sizingInformation.isMobile)
+                    SafeArea(
+                      right: false,
+                      child: NavigationRail(
