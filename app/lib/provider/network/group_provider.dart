@@ -602,6 +602,21 @@ class GroupSendService extends Notifier<GroupSendState> {
           }
         }
       },
+      onError: (Object error) {
+        _logger.warning('Group send socket error: $error');
+      },
+    );
+  }
+
+  /// Rebinds the UDP socket when returning from iOS background/lock screen.
+  Future<void> rebindIfActive() async {
+    if (!state.isScanning) return;
+    try {
+      await _openSocket();
+      state = state.copyWith(clearError: true);
+      await triggerDiscoveryRefresh();
+    } catch (e) {
+      _logger.warning('Failed to rebind group send socket: $e');
   }
 
   void _handleDatagram(Datagram dg) {
