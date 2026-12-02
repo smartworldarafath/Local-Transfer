@@ -280,7 +280,16 @@ class GroupSendProgressPage extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ],
+                  ),
+                ),
+
+              const SizedBox(height: 24),
+
+              // Section Title: Recipients
+              Text(
+                'Recipients (${targets.length})',
+                style: TextStyle(
+                  fontSize: 18,
                 ),
               ),
             )
