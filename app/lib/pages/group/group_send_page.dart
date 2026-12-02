@@ -487,6 +487,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                           color: isDark ? Colors.white.withValues(alpha: 0.10) : Colors.white.withValues(alpha: 0.60),
                           width: 1.0,
                         ),
+                        child: cardContent,
+                      ),
+                    );
+                  }
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Card(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      margin: EdgeInsets.zero,
+                      elevation: 1,
+                      child: cardContent,
+                    ),
+                  );
+                }),
                         children: [
                           Container(
                             width: 8,
