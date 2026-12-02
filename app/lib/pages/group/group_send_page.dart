@@ -303,6 +303,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                 else
                   Card(
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    elevation: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 8,
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
