@@ -181,15 +181,13 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 14),
+                        const SizedBox(width: 14),
 
               // Dots Indicator
               Row(
