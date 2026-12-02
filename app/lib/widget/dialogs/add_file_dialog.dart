@@ -53,3 +53,18 @@ class AddFileDialog extends StatelessWidget {
       await context.pushBottomSheet(
         () => CustomBottomSheet(
           title: t.dialogs.addFile.title,
+          description: t.dialogs.addFile.content,
+          child: AddFileDialog(options: options, popUntilRoot: popUntilRoot),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 15,
+      runSpacing: 15,
+      children: [
+        ...options.map((option) {
+          return BigButton(
