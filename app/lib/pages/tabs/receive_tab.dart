@@ -53,3 +53,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
     _pulseController.dispose();
     super.dispose();
   }
+
+  Future<void> _toggleAdvanced() async {
+    if (_showAdvanced) {
+      setState(() => _showAdvanced = false);
+      await sleepAsync(200);
+      if (mounted) {
+        setState(() => _showHistoryButton = true);
+      }
+    } else {
+      setState(() {
+        _showAdvanced = true;
+        _showHistoryButton = false;
+      });
+    }
+  }
