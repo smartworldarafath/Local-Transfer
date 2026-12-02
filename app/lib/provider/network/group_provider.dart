@@ -531,11 +531,12 @@ class GroupSendState {
     bool clearSelectedGroupId = false,
     bool? isScanning,
     String? error,
+    bool clearError = false,
   }) => GroupSendState(
     groups: groups ?? this.groups,
-    selectedGroupId: selectedGroupId ?? this.selectedGroupId,
+    selectedGroupId: clearSelectedGroupId ? null : (selectedGroupId ?? this.selectedGroupId),
     isScanning: isScanning ?? this.isScanning,
-    error: error ?? this.error,
+    error: clearError ? null : (error ?? this.error),
   );
 }
 
