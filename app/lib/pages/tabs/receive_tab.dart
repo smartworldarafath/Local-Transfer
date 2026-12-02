@@ -233,3 +233,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                   ),
                                   child: Material(
                                     color: Colors.transparent,
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(29),
+                                      onTap: () async {
+                                        await context.push(() => const GroupReceivePage());
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 28),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
