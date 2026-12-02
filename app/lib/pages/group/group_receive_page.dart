@@ -6,6 +6,8 @@ import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/provider/network/group_provider.dart';
 import 'package:localsend_app/provider/ui_theme_provider.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/widget/ai_ui_background.dart';
 import 'package:localsend_app/widget/airdrop_beacon.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
 import 'package:localsend_app/widget/liquid_glass.dart';
@@ -20,7 +22,7 @@ class GroupReceivePage extends StatefulWidget {
   State<GroupReceivePage> createState() => _GroupReceivePageState();
 }
 
-class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerProviderStateMixin {
+class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerProviderStateMixin, Refena {
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnimation;
 
