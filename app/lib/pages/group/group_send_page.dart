@@ -472,6 +472,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                             ],
                           ),
                         ),
+                      ],
+                    ),
+                  );
+
+                  if (isAiUi) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: LiquidGlassMaterial(
+                        borderRadius: BorderRadius.circular(18),
+                        blurSigma: 14,
+                        tintColor: isDark ? const Color(0xFF1E2430).withValues(alpha: 0.60) : Colors.white.withValues(alpha: 0.65),
+                        border: Border.all(
+                          color: isDark ? Colors.white.withValues(alpha: 0.10) : Colors.white.withValues(alpha: 0.60),
+                          width: 1.0,
+                        ),
                         children: [
                           Container(
                             width: 8,
