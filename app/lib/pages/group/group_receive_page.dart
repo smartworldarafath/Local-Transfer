@@ -345,6 +345,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                                   ),
                                 ),
                                 if (isSelf) ...[
+                                  const SizedBox(width: 6),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF166FFF).withValues(alpha: 0.15),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Text(
+                                      'You',
+                                      style: TextStyle(
                     ),
                     const SizedBox(height: 8),
                     Container(
