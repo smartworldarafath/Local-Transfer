@@ -353,6 +353,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+              else
+                // Searching for group state
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
