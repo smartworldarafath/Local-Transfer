@@ -89,6 +89,21 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                     height: 270,
                     child: PageView.builder(
                       controller: _pageController,
+                      itemCount: _previews.length,
+                      onPageChanged: (index) {
+                        setState(() {
+                          _currentPage = index;
+                        });
+                      },
+                      itemBuilder: (context, index) {
+                        final isCurrent = index == _currentPage;
+                        return AnimatedScale(
+                          scale: isCurrent ? 1.0 : 0.92,
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOutCubic,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                            decoration: BoxDecoration(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
