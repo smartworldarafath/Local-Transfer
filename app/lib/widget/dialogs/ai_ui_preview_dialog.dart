@@ -64,9 +64,15 @@ class _AiUiPreviewDialogState extends State<AiUiPreviewDialog> {
                 ),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
                 border: Border.all(
+                  color: Colors.white.withOpacity(0.16),
+                  width: 1.2,
                 ),
               ),
-              const SizedBox(height: 18),
+              padding: const EdgeInsets.only(top: 20, bottom: 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Top Title
 
               // Carousel of Screens
               SizedBox(
