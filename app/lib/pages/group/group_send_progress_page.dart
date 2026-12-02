@@ -83,18 +83,16 @@ class GroupSendProgressPage extends StatelessWidget {
     }
 
     final overallProgress = targets.isNotEmpty ? (totalProgress / targets.length).clamp(0.0, 1.0) : 0.0;
-    final isAllDone = (completedCount + declinedCount) == targets.length;
+    final isAllDone = targets.isNotEmpty && (completedCount + declinedCount) == targets.length;
 
     final textColor = isDark ? Colors.white : Colors.black87;
     final subtextColor = isDark ? Colors.white70 : Colors.black54;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(groupName),
-        centerTitle: true,
-        leading: CustomIconButton(
-          onPressed: () => context.pop(),
-          child: const Icon(Icons.arrow_back),
+    return AiUiContainer(
+      child: Scaffold(
+        backgroundColor: isAiUi ? Colors.transparent : theme.scaffoldBackgroundColor,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
         ),
       ),
       body: ResponsiveListView(
