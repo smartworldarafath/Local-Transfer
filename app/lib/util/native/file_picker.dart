@@ -143,3 +143,13 @@ class PickFileAction extends AsyncGlobalAction {
     return 'PickAction(option: $option)';
   }
 }
+
+Future<void> _pickFiles(BuildContext context, Ref ref, {bool popUntilRoot = true}) async {
+  bool loadingShown = false;
+  if (checkPlatform([TargetPlatform.android])) {
+    // On android, the files are copied to the cache which takes some time.
+    loadingShown = true;
+    // ignore: unawaited_futures
+    showDialog(
+      context: context,
+      barrierDismissible: false,
