@@ -183,3 +183,18 @@ class _HomePageState extends State<HomePage> with Refena {
                 ],
               ),
               bottomNavigationBar: sizingInformation.isMobile
+                  ? LiquidGlassDock(
+                      selectedIndex: vm.currentTab.index,
+                      onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
+                      destinations: HomeTab.values.map((tab) {
+                        return LiquidGlassDockDestination(icon: tab.icon, label: tab.label);
+                      }).toList(),
+                    )
+                  : null,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
