@@ -216,21 +216,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                         ),
                         const SizedBox(height: 8),
                         Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: Colors.green,
-                            shape: BoxShape.circle,
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF166FFF).withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(16),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Wi-Fi Group Active',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.green.shade400,
-                            letterSpacing: 0.5,
+                          child: Text(
+                            '${groupState.count} / $maxGroupCapacity devices joined',
+                            style: const TextStyle(
+                              color: Color(0xFF166FFF),
+                              fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
