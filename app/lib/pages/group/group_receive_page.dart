@@ -335,6 +335,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                                 Flexible(
                                   child: Text(
                                     dev.alias,
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: textColor,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                if (isSelf) ...[
                     ),
                     const SizedBox(height: 8),
                     Container(
