@@ -232,6 +232,16 @@ class GroupSendProgressPage extends StatelessWidget {
                           children: [
                             Container(
                               padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: theme.colorScheme.primary.withValues(alpha: 0.15),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.groups_rounded, color: theme.colorScheme.primary, size: 26),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                         ),
                       ),
                     ),
