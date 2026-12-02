@@ -237,6 +237,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
               else
                 Card(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 8,
                       ),
                       textAlign: TextAlign.center,
                     ),
