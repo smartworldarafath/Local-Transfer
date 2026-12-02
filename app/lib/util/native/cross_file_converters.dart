@@ -18,3 +18,13 @@ class CrossFileConverters {
     if (file == null) {
       throw StateError('Selected media asset is unavailable locally');
     }
+    final metadata = await readFileMetadata(path: file.path);
+    return CrossFile(
+      name: await asset.titleAsync,
+      fileType: asset.type == AssetType.video ? FileType.video : FileType.image,
+      size: await file.length(),
+      thumbnail: null,
+      asset: asset,
+      path: file.path,
+      bytes: null,
+      lastModified: metadata?.modified,
