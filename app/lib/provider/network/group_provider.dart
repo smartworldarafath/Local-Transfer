@@ -280,21 +280,13 @@ class GroupReceiveService extends Notifier<GroupReceiveState> {
     // Add local device as first member
     _refreshSelfMember();
 
-    // Listen to incoming group packets
-    _socket?.listen((event) {
-      if (event == RawSocketEvent.read) {
-        final dg = _socket?.receive();
-        if (dg != null) {
-          _handleDatagram(dg);
-        }
-      }
-    });
-
-    // Send initial query to see if an active group already exists on this Wi-Fi
-    _broadcastQuery();
+    // Ensure local IPs & LAN peers are scanned (triggers iOS Local Network dialog + HTTP discovery)
+    unawaited(triggerDiscoveryRefresh());
 
     // Heartbeat every 1.2s
+    _heartbeatTimer?.cancel();
     _heartbeatTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) {
+      _refreshSelfMember();
       _broadcastHeartbeat();
     });
 
