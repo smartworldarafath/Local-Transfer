@@ -143,3 +143,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                 InitialFadeTransition(
                                   duration: const Duration(milliseconds: 300),
                                   delay: const Duration(milliseconds: 350),
+                                  child: Text(
+                                    serverState == null
+                                        ? t.general.offline
+                                        : (localIps.isNotEmpty ? localIps.map((ip) => '#${ip.visualId}').toSet().join(' ') : '#47'),
+                                    style: TextStyle(
+                                      fontSize: isCompact ? 18 : 22,
+                                      fontWeight: FontWeight.w500,
+                                      color: subtextColor,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
