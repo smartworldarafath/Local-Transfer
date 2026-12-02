@@ -224,6 +224,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     final selected = grp.groupId == activeGroup?.groupId;
                     return ChoiceChip(
                       label: Text('${grp.groupName} (${grp.members.length})'),
+                      selected: selected,
+                      onSelected: (_) => _groupSendService?.selectGroup(grp.groupId),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 16),
+              ],
+
+              // Active Group Card
+              if (activeGroup != null)
+                if (isAiUi)
+                  LiquidGlassMaterial(
+                    borderRadius: BorderRadius.circular(24),
+                    blurSigma: 16,
+                    tintColor: isDark ? const Color(0xFF1E2430).withValues(alpha: 0.65) : Colors.white.withValues(alpha: 0.70),
                         children: [
                           Container(
                             width: 8,
