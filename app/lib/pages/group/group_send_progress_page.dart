@@ -304,6 +304,21 @@ class GroupSendProgressPage extends StatelessWidget {
 
                 return _RecipientStatusCard(
                   target: target,
+                  session: session,
+                  isDark: isDark,
+                  isAiUi: isAiUi,
+                  textColor: textColor,
+                  subtextColor: subtextColor,
+                );
+              }),
+
+              const SizedBox(height: 32),
+
+              // Done or Cancel All Button
+              Center(
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 54,
                     ),
                     const SizedBox(height: 18),
                     ClipRRect(
