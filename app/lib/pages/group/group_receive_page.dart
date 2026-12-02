@@ -390,6 +390,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                               style: TextStyle(
                                 color: Colors.green,
                                 fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+
                     ),
                     const SizedBox(height: 8),
                     Container(
