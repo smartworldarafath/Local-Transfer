@@ -462,6 +462,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                               Icon(Icons.check_circle_rounded, color: Colors.green, size: 14),
                               SizedBox(width: 5),
                               Text(
+                                'Ready',
+                                style: TextStyle(
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                         children: [
                           Container(
                             width: 8,
