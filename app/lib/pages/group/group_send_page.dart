@@ -588,32 +588,11 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
-              ],
-            ),
-
-          const SizedBox(height: 36),
-
-          // Send to Group Primary Action Button
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: canSend ? const Color(0xFF166FFF) : (isDark ? Colors.white12 : Colors.black12),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-                elevation: canSend ? 4 : 0,
               ),
-              onPressed: canSend ? () => _startGroupTransfer(activeGroup, selectedFiles) : null,
-              icon: const Icon(Icons.send_rounded),
-              label: Text(
-                hasRecipients ? 'Send to Group (${activeGroup.members.length} devices)' : 'Send to Group',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
+              const SizedBox(height: 24),
+            ],
           ),
-          const SizedBox(height: 24),
-        ],
+        ),
       ),
     );
   }
