@@ -218,3 +218,18 @@ Future<void> _pickFolder(BuildContext context, Ref ref, {bool popUntilRoot = tru
 
   // ignore: unawaited_futures
   showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => const LoadingDialog(),
+  );
+  await sleepAsync(200); // Wait for the dialog to be shown
+  try {
+    if (defaultTargetPlatform == TargetPlatform.android && (ref.read(deviceInfoProvider).androidSdkInt ?? 0) >= android_channel.contentUriMinSdk) {
+      // Android 8 and above have more predictable content URIs that we can parse.
+      final result = await android_channel.pickDirectoryAndroid();
+      if (result != null) {
+        await ref.redux(selectedSendingFilesProvider).dispatchAsync(AddAndroidDirectoryAction(result));
+      }
+    } else {
+      final directoryPath = await pickDirectoryPath();
+      if (directoryPath != null) {
