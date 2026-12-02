@@ -93,3 +93,18 @@ class _HomePageState extends State<HomePage> with Refena {
           await ref.redux(selectedSendingFilesProvider).dispatchAsync(AddDirectoryAction(directory.path));
         }
 
+        if (droppedFiles.isNotEmpty) {
+          await ref
+              .redux(selectedSendingFilesProvider)
+              .dispatchAsync(
+                AddFilesAction(
+                  files: droppedFiles,
+                  converter: CrossFileConverters.convertXFile,
+                ),
+              );
+        }
+        vm.changeTab(HomeTab.send);
+      },
+      child: ResponsiveBuilder(
+        builder: (sizingInformation) {
+          final isAiUi = context.ref.watch(uiThemeProvider) == UiTheme.aiUi;
