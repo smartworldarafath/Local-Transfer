@@ -355,6 +355,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
                                     child: const Text(
                                       'You',
                                       style: TextStyle(
+                                        color: Color(0xFF166FFF),
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                            const SizedBox(height: 2),
                     ),
                     const SizedBox(height: 8),
                     Container(
