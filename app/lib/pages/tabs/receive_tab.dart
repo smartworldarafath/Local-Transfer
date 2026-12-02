@@ -118,3 +118,13 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                     },
                                     child: AirDropBeacon(
                                       size: beaconSize,
+                                      color: const Color(0xFF166FFF),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: isCompact ? 16 : 32),
+
+                                // Device Alias
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
