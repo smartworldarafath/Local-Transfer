@@ -383,3 +383,13 @@ Future<void> _pickClipboard(BuildContext context, Ref ref) async {
                 lastModified: null,
                 lastAccessed: null,
               );
+            },
+          ),
+        );
+    return;
+  }
+
+  if (!context.mounted) {
+    return;
+  }
+
