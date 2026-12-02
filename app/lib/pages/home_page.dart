@@ -148,3 +148,13 @@ class _HomePageState extends State<HomePage> with Refena {
                       ),
                     ),
                   Expanded(
+                    child: SafeArea(
+                      left: sizingInformation.isMobile,
+                      child: Stack(
+                        children: [
+                          PageView(
+                            controller: vm.controller,
+                            physics: const NeverScrollableScrollPhysics(),
+                            children: const [
+                              ReceiveTab(),
+                              SendTab(),
