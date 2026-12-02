@@ -162,6 +162,16 @@ Future<RawDatagramSocket> _bindGroupSocket({required String multicastGroup}) asy
 /// Sends a group control packet across all local discovery channels:
 /// global broadcast, subnet broadcast, multicast group, and direct unicast to
 /// already-discovered peers (critical on iOS when multicast entitlement is absent).
+void _sendGroupPacket({
+  required RawDatagramSocket? socket,
+  required Ref ref,
+  required Map<String, dynamic> data,
+}) {
+  if (socket == null) return;
+  try {
+    final bytes = utf8.encode(jsonEncode(data));
+    final localIps = ref.read(localIpProvider).localIps;
+    final nearbyDevices = ref.read(nearbyDevicesProvider).allDevices.values;
 
 // -------------------------------------------------------------
 // Group Receive State & Service
