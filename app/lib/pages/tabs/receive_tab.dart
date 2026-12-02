@@ -438,3 +438,13 @@ class _CornerButtons extends StatelessWidget {
 
     return Align(
       alignment: Alignment.topRight,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 14, right: 20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!showAdvanced)
+                AnimatedOpacity(
+                  opacity: showHistoryButton ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
