@@ -318,3 +318,18 @@ Future<void> _pickText(BuildContext context, Ref ref) async {
   final result = await showDialog<String>(context: context, builder: (_) => const MessageInputDialog());
   if (result != null) {
     ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: result));
+  }
+}
+
+Future<void> _pickClipboard(BuildContext context, Ref ref) async {
+  final data = await Clipboard.getData(Clipboard.kTextPlain);
+  if (data?.text != null) {
+    ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: data!.text!));
+    return;
+  }
+
+  final image = await Pasteboard.image;
+  if (image != null) {
+    // Adding temporary variable because Dart analyzer somehow doesn't properly downcast Uint8List? to Uint8List
+    Uint8List currImage = image;
+    String imageType = determineImageType(image);
