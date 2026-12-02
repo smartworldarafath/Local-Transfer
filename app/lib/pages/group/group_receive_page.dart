@@ -79,6 +79,16 @@ class _GroupReceivePageState extends State<GroupReceivePage> with SingleTickerPr
         backgroundColor: isAiUi ? Colors.transparent : theme.scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          title: Text(
+            'Group Receive',
+            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          leading: isAiUi
+              ? Padding(
+                  padding: const EdgeInsets.all(8.0),
         ),
       ),
       body: ResponsiveListView(
