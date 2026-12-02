@@ -412,6 +412,16 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                 ),
                 const SizedBox(height: 12),
                 ...activeGroup.members.values.map((dev) {
+                  final cardContent = Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.05),
+                            shape: BoxShape.circle,
                         children: [
                           Container(
                             width: 8,
