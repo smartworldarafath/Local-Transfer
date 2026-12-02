@@ -338,6 +338,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                               fontWeight: FontWeight.w800,
                             ),
                             textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Text(
+                              '${activeGroup.members.length} / $maxGroupCapacity devices ready',
+                              style: TextStyle(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
                       Text(
                         activeGroup.groupName,
                         style: TextStyle(
