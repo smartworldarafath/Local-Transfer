@@ -28,3 +28,18 @@ enum HomeTab {
 
   String get label {
     switch (this) {
+      case HomeTab.receive:
+        return t.receiveTab.title;
+      case HomeTab.send:
+        return t.sendTab.title;
+      case HomeTab.settings:
+        return t.settingsTab.title;
+    }
+  }
+}
+
+class HomePage extends StatefulWidget {
+  final HomeTab initialTab;
+
+  /// It is important for the initializing step
+  /// because the first init clears the cache
