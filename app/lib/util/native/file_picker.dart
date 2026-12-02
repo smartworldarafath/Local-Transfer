@@ -128,3 +128,18 @@ class PickFileAction extends AsyncGlobalAction {
         await _pickText(context, ref);
         break;
       case FilePickerOption.clipboard:
+        // ignore: use_build_context_synchronously
+        await _pickClipboard(context, ref);
+        break;
+      case FilePickerOption.app:
+        // ignore: use_build_context_synchronously
+        await _pickApp(context);
+        break;
+    }
+  }
+
+  @override
+  String toString() {
+    return 'PickAction(option: $option)';
+  }
+}
