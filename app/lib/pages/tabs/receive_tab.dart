@@ -358,3 +358,18 @@ class _ReceiveTabState extends State<ReceiveTab> with SingleTickerProviderStateM
                                 ),
                         ],
                       ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+
+        // Corner Info Box
+        _InfoBox(
+          serverState: serverState,
+          localIps: localIps,
+          showAdvanced: _showAdvanced,
+        ),
+
