@@ -68,3 +68,13 @@ class CrossFileConverters {
       fileType: file.name.guessFileType(),
       size: file.size,
       thumbnail: null,
+      asset: null,
+      path: file.uri,
+      bytes: null,
+      // SAF only provides milliseconds, so there is no point statting in Rust.
+      lastModified: file.lastModified,
+      lastAccessed: null,
+    );
+  }
+
+  static Future<CrossFile> convertSharedAttachment(SharedAttachment attachment) async {
