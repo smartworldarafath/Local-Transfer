@@ -308,3 +308,13 @@ Future<void> _pickMedia(BuildContext context, Ref ref) async {
     }
   } catch (e) {
     _logger.warning('Failed to pick media', e);
+    if (context.mounted) {
+      await showDialog(context: context, builder: (_) => const NoPermissionDialog());
+    }
+  }
+}
+
+Future<void> _pickText(BuildContext context, Ref ref) async {
+  final result = await showDialog<String>(context: context, builder: (_) => const MessageInputDialog());
+  if (result != null) {
+    ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: result));
