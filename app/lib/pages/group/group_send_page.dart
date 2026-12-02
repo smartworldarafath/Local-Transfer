@@ -422,6 +422,21 @@ class _GroupSendPageState extends State<GroupSendPage> with SingleTickerProvider
                           decoration: BoxDecoration(
                             color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.05),
                             shape: BoxShape.circle,
+                          ),
+                          child: Icon(dev.deviceType.icon, color: textColor, size: 24),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                dev.alias,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: textColor,
+                                ),
                         children: [
                           Container(
                             width: 8,
